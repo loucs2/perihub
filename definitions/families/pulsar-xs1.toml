@@ -1,0 +1,56 @@
+# Pulsarのマウス（XS-1センサーの新しい方式）
+#
+# 実機で確かめていないので、すべて「お試し」扱い。命令はプログラム側で決めている。
+# 参考にした公開資料（番号などの事実だけを使い、プログラムは写していない）：
+#   https://bbb.pulsar.gg/
+#   https://github.com/OpenMouse-Project/mouse-protocol
+
+maker = "Pulsar"
+kind = "mouse"
+vendor_id = 0x3710
+
+models = [
+    { name = "X2A v3（ケーブル）", products = [0x3404] },
+    { name = "XS-1のマウス（ケーブル）", products = [0x3409, 0x3410] },
+    { name = "X3 M レシーバー", products = [0x5402], with = { receiver = true } },
+    { name = "8Kドングル", products = [0x5403], with = { receiver = true } },
+]
+
+[connection]
+protocol = "pulsar-xs1"
+trial = true
+usage_page = 0xFFFF
+usage = 0x0001
+
+[[tabs]]
+name = "感度"
+
+[[tabs.cards]]
+title = "DPI（マウスの感度）"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "今のDPI（横）"
+help = "数字が大きいほど、少しの動きでカーソルが大きく動きます。変えると、縦も同じ値になります。"
+offset = 46
+range = { min = 50, steps = [{ until = 26000, step = 50 }] }
+same = 48
+
+[[tabs.cards.settings]]
+type = "value"
+label = "今のDPI（縦）"
+help = "縦の動きの感度です。"
+offset = 48
+
+[[tabs]]
+name = "パフォーマンス"
+
+[[tabs.cards]]
+title = "通信"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "ポーリングレート"
+help = "1秒間に、マウスの動きをPCへ送る回数です。"
+offset = 42
+unit = " Hz"

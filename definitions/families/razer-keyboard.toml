@@ -1,0 +1,97 @@
+# Razerのキーボード。見られるのは明るさ（一部はレートも）だけで、ラピッドトリガーは資料がないので対象外
+#
+# 実機で確かめていないので、すべて「お試し」扱い。命令はプログラム側で決めている。
+# 参考にした公開資料（番号などの事実だけを使い、プログラムは写していない）：
+#   https://github.com/openrazer/openrazer
+
+maker = "Razer"
+kind = "keyboard"
+vendor_id = 0x1532
+
+models = [
+    { name = "Huntsman V2 Analog", products = [0x0266], with = { transactions = [0xFF, 0xFF], brightness = "old" } },
+    { name = "Huntsman Mini Analog", products = [0x0282], with = { transactions = [0xFF, 0xFF], brightness = "old" } },
+    { name = "Huntsman V3 Pro", products = [0x02A6], with = { transactions = [0xFF, 0xFF], brightness = "old" } },
+    { name = "Huntsman V3 Pro Mini", products = [0x02B0], with = { transactions = [0xFF, 0xFF], brightness = "old" } },
+    { name = "Huntsman V3 Pro 8KHz", products = [0x02CF], with = { transactions = [0xFF, 0xFF], brightness = "old" } },
+    { name = "Huntsman V3 HE Magnetic TKL", products = [0x02EA], with = { transactions = [0xFF, 0xFF], brightness = "old" } },
+    { name = "Huntsman V3 Pro TKL", products = [0x02A7], with = { transactions = [0x1F, 0x1F], brightness = "profile" } },
+    { name = "Tartarus V2", products = [0x022B], with = { transactions = [0x1F, 0x1F], brightness = "keypad" } },
+    { name = "Tartarus Pro", products = [0x0244], with = { transactions = [0x1F, 0x1F], brightness = "keypad" } },
+    { name = "Huntsman V2", products = [0x026C], with = { transactions = [0x1F, 0x1F], fast_rate = true, max_rate = 8000 } },
+    { name = "Huntsman V2 TKL", products = [0x026B], with = { transactions = [0x1F, 0x1F], fast_rate = true, max_rate = 8000 } },
+    { name = "BlackWidow V4", products = [0x0287], with = { transactions = [0x1F, 0x1F], fast_rate = true, max_rate = 8000 } },
+    { name = "BlackWidow V4 Pro", products = [0x028D], with = { transactions = [0x1F, 0x1F], fast_rate = true, max_rate = 8000 } },
+    { name = "BlackWidow V4 75%", products = [0x02A5], with = { transactions = [0x1F, 0x1F], fast_rate = true, max_rate = 8000 } },
+    { name = "BlackWidow V4 TKL HyperSpeed（ケーブル）", products = [0x02D7], with = { transactions = [0x1F, 0x1F], fast_rate = true } },
+    { name = "BlackWidow V4 Low Profile TKL HyperSpeed（ケーブル）", products = [0x02D4], with = { transactions = [0x1F, 0x1F], fast_rate = true } },
+    { name = "BlackWidow Elite", products = [0x0228], with = { transactions = [0x1F, 0x1F] } },
+    { name = "Cynosa V2", products = [0x025E], with = { transactions = [0x1F, 0x1F] } },
+    { name = "Ornata V2", products = [0x025D], with = { transactions = [0x1F, 0x1F] } },
+    { name = "Ornata V3", products = [0x02A1, 0x028F], with = { transactions = [0x1F, 0x1F] } },
+    { name = "Ornata V3 X", products = [0x0294, 0x02A2], with = { transactions = [0x1F, 0x1F] } },
+    { name = "Ornata V3 TKL", products = [0x02A3], with = { transactions = [0x1F, 0x1F] } },
+    { name = "BlackWidow V3 Mini（ケーブル）", products = [0x0258], with = { transactions = [0x1F, 0x1F] } },
+    { name = "BlackWidow V4 Mini（ケーブル）", products = [0x02B9], with = { transactions = [0x1F, 0x1F] } },
+    { name = "BlackWidow V4 X", products = [0x0293], with = { transactions = [0x1F, 0x1F] } },
+    { name = "Joro（ケーブル）", products = [0x02CD], with = { transactions = [0x1F, 0x1F] } },
+    { name = "Reclusa X Mini 65%", products = [0x02E3], with = { transactions = [0x1F, 0x1F] } },
+    { name = "BlackWidow Lite", products = [0x0235], with = { transactions = [0x3F, 0x3F] } },
+    { name = "Huntsman Elite", products = [0x0226], with = { transactions = [0x3F, 0x3F] } },
+    { name = "Huntsman TE", products = [0x0243], with = { transactions = [0x3F, 0x3F] } },
+    { name = "Huntsman Mini", products = [0x0257], with = { transactions = [0x3F, 0x3F] } },
+    { name = "BlackWidow (2019)", products = [0x0241], with = { transactions = [0x3F, 0x3F] } },
+    { name = "Huntsman", products = [0x0227], with = { transactions = [0x3F, 0x3F] } },
+    { name = "BlackWidow Essential", products = [0x0237], with = { transactions = [0x3F, 0x3F] } },
+    { name = "Cynosa Chroma", products = [0x022A], with = { transactions = [0x3F, 0x3F] } },
+    { name = "Cynosa Lite", products = [0x023F], with = { transactions = [0x3F, 0x3F] } },
+    { name = "BlackWidow V3", products = [0x024E], with = { transactions = [0x3F, 0x3F] } },
+    { name = "BlackWidow V3 TKL", products = [0x0A24], with = { transactions = [0x3F, 0x3F] } },
+    { name = "BlackWidow V3 Pro（ケーブル）", products = [0x025A], with = { transactions = [0x3F, 0x3F] } },
+    { name = "DeathStalker V2", products = [0x0295], with = { transactions = [0x3F, 0x3F] } },
+    { name = "Huntsman Mini JP", products = [0x0269], with = { transactions = [0x3F, 0x3F] } },
+    { name = "Cynosa Chroma Pro", products = [0x022C], with = { transactions = [0x3F, 0x3F] } },
+    { name = "Ornata Chroma", products = [0x021E], with = { transactions = [0x3F, 0x3F] } },
+    { name = "Ornata", products = [0x021F], with = { transactions = [0x3F, 0x3F] } },
+    { name = "DeathStalker V2 Pro（ケーブル）", products = [0x0292], with = { transactions = [0x3F, 0x3F] } },
+    { name = "DeathStalker V2 Pro TKL（ケーブル）", products = [0x0298], with = { transactions = [0x3F, 0x3F] } },
+    { name = "BlackWidow V3 Pro レシーバー", products = [0x025C], with = { receiver = true, transactions = [0x9F, 0x9F] } },
+    { name = "BlackWidow V3 Mini レシーバー", products = [0x0271], with = { receiver = true, transactions = [0x9F, 0x9F] } },
+    { name = "BlackWidow V4 Mini レシーバー", products = [0x02BA], with = { receiver = true, transactions = [0x9F, 0x9F] } },
+    { name = "DeathStalker V2 Pro レシーバー", products = [0x0290], with = { receiver = true, transactions = [0x9F, 0x9F] } },
+    { name = "DeathStalker V2 Pro TKL レシーバー", products = [0x0296], with = { receiver = true, transactions = [0x9F, 0x9F] } },
+    { name = "BlackWidow V4 TKL HyperSpeed レシーバー", products = [0x02D5], with = { receiver = true, transactions = [0x9F, 0x9F], fast_rate = true } },
+    { name = "BlackWidow V4 Low Profile TKL HyperSpeed レシーバー", products = [0x02D2], with = { receiver = true, transactions = [0x9F, 0x9F], fast_rate = true } },
+]
+
+[connection]
+protocol = "razer-keyboard"
+trial = true
+feature_size = 90
+
+[[tabs]]
+name = "設定"
+
+[[tabs.cards]]
+title = "通信"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "ポーリングレート"
+help = "1秒間に、押したキーをPCへ送る回数です。"
+offset = 0
+unit = " Hz"
+optional = true
+options = [125, 250, 500, 1000, 2000, 4000, 8000]
+
+[[tabs.cards]]
+title = "ライト"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "明るさ"
+help = "0%は消灯です。"
+offset = 2
+unit = "%"
+optional = true
+range = { min = 0, steps = [{ until = 100, step = 1 }] }

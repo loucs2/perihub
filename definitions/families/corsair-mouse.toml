@@ -1,0 +1,75 @@
+# Corsairのマウス（新しい方式）
+#
+# 実機で確かめていないので、すべて「お試し」扱い。命令はプログラム側で決めている。
+# 参考にした公開資料（番号などの事実だけを使い、プログラムは写していない）：
+#   https://github.com/ckb-next/ckb-next
+#   https://github.com/OpenMouse-Project/mouse-protocol
+
+maker = "Corsair"
+kind = "mouse"
+vendor_id = 0x1B1C
+
+models = [
+    { name = "IRONCLAW RGB WIRELESS（ケーブル）", products = [0x1B4C], with = { read_only = true } },
+    { name = "IRONCLAW RGB WIRELESS レシーバー", products = [0x1B66], with = { receiver = true, read_only = true } },
+    { name = "SCIMITAR RGB ELITE", products = [0x1BE3] },
+    { name = "SCIMITAR ELITE WIRELESS SE（ケーブル）", products = [0x2B22], with = { read_only = true } },
+    { name = "SLIPSTREAM WIRELESS レシーバー", products = [0x1BDC, 0x2B00], with = { receiver = true, read_only = true } },
+]
+
+[connection]
+protocol = "corsair-mouse"
+trial = true
+temporary = true
+usage_page = 0xFF42
+usage = 0x0001
+
+[[tabs]]
+name = "感度"
+
+[[tabs.cards]]
+title = "DPI（マウスの感度）"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "今のDPI（横）"
+help = "数字が大きいほど、少しの動きでカーソルが大きく動きます。変えると、縦も同じ値になります。USBを抜き差しすると、元に戻ります。"
+offset = 46
+optional = true
+range = { min = 100, steps = [{ until = 18000, step = 50 }] }
+same = 48
+
+[[tabs.cards.settings]]
+type = "value"
+label = "今のDPI（縦）"
+help = "縦の動きの感度です。"
+offset = 48
+optional = true
+
+[[tabs]]
+name = "パフォーマンス"
+
+[[tabs.cards]]
+title = "通信"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "ポーリングレート"
+help = "1秒間に、マウスの動きをPCへ送る回数です。USBを抜き差しすると、元に戻ります。"
+offset = 42
+unit = " Hz"
+
+[[tabs.cards]]
+title = "本体の情報"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "マウスの種類"
+help = "機器が答えた種類です。"
+offset = 44
+optional = true
+names = [
+    { value = 0x1B4C, label = "IRONCLAW RGB WIRELESS" },
+    { value = 0x1BE3, label = "SCIMITAR RGB ELITE" },
+    { value = 0x2B22, label = "SCIMITAR ELITE WIRELESS SE" },
+]

@@ -1,0 +1,289 @@
+# Pulsar PCMK 2 HE TKL（日本語配列）
+#
+# 命令、値の範囲、キーの場所は、公式ツール Bibimbap で使われているものと同じ。
+#   https://bb.pulsar.gg/nKey/
+# index は、キーボードの中での番号（行×12＋列）。
+# scan は、キーを押したときにPCに届く番号（スキャンコード）。入力テストで使う。
+
+name = "PCMK 2 HE TKL"
+maker = "Pulsar"
+kind = "keyboard"
+vendor_id = 0x3710
+product_id = 0x2402
+
+[connection]
+protocol = "pulsar-nkey"
+usage_page = 0xFF60
+usage = 0x0061
+writable_releases = [0x0001]
+
+[[tabs]]
+name = "ラピッドトリガー"
+
+[[tabs.cards]]
+title = "キーの反応"
+
+[[tabs.cards.settings]]
+type = "keys"
+label = "変えたいキーを選んでください"
+editable = true
+help = "キーを押すと選べます。もう一度押すと外れます。複数のキーをまとめて変えられます。"
+keys = [
+    { name = 'Esc', index = 12, scan = 0x01, x = 0.0, y = 0.0 },
+    { name = 'F1', index = 13, scan = 0x3B, x = 2.0, y = 0.0 },
+    { name = 'F2', index = 2, scan = 0x3C, x = 3.0, y = 0.0 },
+    { name = 'F3', index = 39, scan = 0x3D, x = 4.0, y = 0.0 },
+    { name = 'F4', index = 3, scan = 0x3E, x = 5.0, y = 0.0 },
+    { name = 'F5', index = 16, scan = 0x3F, x = 6.5, y = 0.0 },
+    { name = 'F6', index = 17, scan = 0x40, x = 7.5, y = 0.0 },
+    { name = 'F7', index = 6, scan = 0x41, x = 8.5, y = 0.0 },
+    { name = 'F8', index = 43, scan = 0x42, x = 9.5, y = 0.0 },
+    { name = 'F9', index = 8, scan = 0x43, x = 11.0, y = 0.0 },
+    { name = 'F10', index = 32, scan = 0x44, x = 12.0, y = 0.0 },
+    { name = 'F11', index = 45, scan = 0x57, x = 13.0, y = 0.0 },
+    { name = 'F12', index = 46, scan = 0x58, x = 14.0, y = 0.0 },
+    { name = 'PrtSc', index = 10, scan = 0xE037, x = 15.25, y = 0.0 },
+    { name = 'ScrLk', index = 11, scan = 0x46, x = 16.25, y = 0.0 },
+    { name = 'Pause', index = 23, scan = 0xE11D, x = 17.25, y = 0.0 },
+    { name = '半/全', index = 0, scan = 0x29, x = 0.0, y = 1.25 },
+    { name = '1', index = 24, scan = 0x02, x = 1.0, y = 1.25 },
+    { name = '2', index = 1, scan = 0x03, x = 2.0, y = 1.25 },
+    { name = '3', index = 38, scan = 0x04, x = 3.0, y = 1.25 },
+    { name = '4', index = 26, scan = 0x05, x = 4.0, y = 1.25 },
+    { name = '5', index = 15, scan = 0x06, x = 5.0, y = 1.25 },
+    { name = '6', index = 4, scan = 0x07, x = 6.0, y = 1.25 },
+    { name = '7', index = 5, scan = 0x08, x = 7.0, y = 1.25 },
+    { name = '8', index = 29, scan = 0x09, x = 8.0, y = 1.25 },
+    { name = '9', index = 18, scan = 0x0A, x = 9.0, y = 1.25 },
+    { name = '0', index = 7, scan = 0x0B, x = 10.0, y = 1.25 },
+    { name = '-', index = 31, scan = 0x0C, x = 11.0, y = 1.25 },
+    { name = '^', index = 20, scan = 0x0D, x = 12.0, y = 1.25 },
+    { name = '¥', index = 9, scan = 0x7D, x = 13.0, y = 1.25 },
+    { name = 'BS', index = 33, scan = 0x0E, x = 14.0, y = 1.25 },
+    { name = 'Ins', index = 22, scan = 0xE052, x = 15.25, y = 1.25 },
+    { name = 'Home', index = 47, scan = 0xE047, x = 16.25, y = 1.25 },
+    { name = 'PgUp', index = 35, scan = 0xE049, x = 17.25, y = 1.25 },
+    { name = 'Tab', index = 36, scan = 0x0F, x = 0.0, y = 2.25, w = 1.5 },
+    { name = 'Q', index = 37, scan = 0x10, x = 1.5, y = 2.25 },
+    { name = 'W', index = 25, scan = 0x11, x = 2.5, y = 2.25 },
+    { name = 'E', index = 14, scan = 0x12, x = 3.5, y = 2.25 },
+    { name = 'R', index = 27, scan = 0x13, x = 4.5, y = 2.25 },
+    { name = 'T', index = 40, scan = 0x14, x = 5.5, y = 2.25 },
+    { name = 'Y', index = 28, scan = 0x15, x = 6.5, y = 2.25 },
+    { name = 'U', index = 41, scan = 0x16, x = 7.5, y = 2.25 },
+    { name = 'I', index = 42, scan = 0x17, x = 8.5, y = 2.25 },
+    { name = 'O', index = 30, scan = 0x18, x = 9.5, y = 2.25 },
+    { name = 'P', index = 19, scan = 0x19, x = 10.5, y = 2.25 },
+    { name = '@', index = 44, scan = 0x1A, x = 11.5, y = 2.25 },
+    { name = '[', index = 69, scan = 0x1B, x = 12.5, y = 2.25 },
+    { name = 'Enter', index = 57, scan = 0x1C, x = 13.75, y = 2.25, w = 1.25, h = 2.0 },
+    { name = 'Del', index = 34, scan = 0xE053, x = 15.25, y = 2.25 },
+    { name = 'End', index = 71, scan = 0xE04F, x = 16.25, y = 2.25 },
+    { name = 'PgDn', index = 59, scan = 0xE051, x = 17.25, y = 2.25 },
+    { name = 'Caps', index = 60, scan = 0x3A, x = 0.0, y = 3.25, w = 1.75 },
+    { name = 'A', index = 61, scan = 0x1E, x = 1.75, y = 3.25 },
+    { name = 'S', index = 62, scan = 0x1F, x = 2.75, y = 3.25 },
+    { name = 'D', index = 50, scan = 0x20, x = 3.75, y = 3.25 },
+    { name = 'F', index = 51, scan = 0x21, x = 4.75, y = 3.25 },
+    { name = 'G', index = 64, scan = 0x22, x = 5.75, y = 3.25 },
+    { name = 'H', index = 52, scan = 0x23, x = 6.75, y = 3.25 },
+    { name = 'J', index = 65, scan = 0x24, x = 7.75, y = 3.25 },
+    { name = 'K', index = 66, scan = 0x25, x = 8.75, y = 3.25 },
+    { name = 'L', index = 54, scan = 0x26, x = 9.75, y = 3.25 },
+    { name = ';', index = 55, scan = 0x27, x = 10.75, y = 3.25 },
+    { name = ':', index = 68, scan = 0x28, x = 11.75, y = 3.25 },
+    { name = ']', index = 56, scan = 0x2B, x = 12.75, y = 3.25 },
+    { name = '左Shift', index = 48, scan = 0x2A, x = 0.0, y = 4.25, w = 2.25 },
+    { name = 'Z', index = 49, scan = 0x2C, x = 2.25, y = 4.25 },
+    { name = 'X', index = 74, scan = 0x2D, x = 3.25, y = 4.25 },
+    { name = 'C', index = 87, scan = 0x2E, x = 4.25, y = 4.25 },
+    { name = 'V', index = 75, scan = 0x2F, x = 5.25, y = 4.25 },
+    { name = 'B', index = 88, scan = 0x30, x = 6.25, y = 4.25 },
+    { name = 'N', index = 89, scan = 0x31, x = 7.25, y = 4.25 },
+    { name = 'M', index = 77, scan = 0x32, x = 8.25, y = 4.25 },
+    { name = ',', index = 90, scan = 0x33, x = 9.25, y = 4.25 },
+    { name = '.', index = 67, scan = 0x34, x = 10.25, y = 4.25 },
+    { name = '/', index = 79, scan = 0x35, x = 11.25, y = 4.25 },
+    { name = '\', index = 92, scan = 0x73, x = 12.25, y = 4.25 },
+    { name = '右Shift', index = 81, scan = 0x36, x = 13.25, y = 4.25, w = 1.75 },
+    { name = '↑', index = 58, scan = 0xE048, x = 16.25, y = 4.25 },
+    { name = '左Ctrl', index = 72, scan = 0x1D, x = 0.0, y = 5.25, w = 1.25 },
+    { name = 'Win', index = 73, scan = 0xE05B, x = 1.25, y = 5.25, w = 1.25 },
+    { name = '左Alt', index = 86, scan = 0x38, x = 2.5, y = 5.25, w = 1.25 },
+    { name = '無変換', index = 63, scan = 0x7B, x = 3.75, y = 5.25, w = 1.25 },
+    { name = 'Space', index = 76, scan = 0x39, x = 5.0, y = 5.25, w = 3.75 },
+    { name = '変換', index = 53, scan = 0x79, x = 8.75, y = 5.25, w = 1.25 },
+    { name = 'かな', index = 78, scan = 0x70, x = 10.0, y = 5.25, w = 1.25 },
+    { name = '右Alt', index = 91, scan = 0xE038, x = 11.25, y = 5.25, w = 1.25 },
+    { name = 'Fn', index = 80, x = 12.5, y = 5.25, w = 1.25 },
+    { name = '右Ctrl', index = 70, scan = 0xE01D, x = 13.75, y = 5.25, w = 1.25 },
+    { name = '←', index = 94, scan = 0xE04B, x = 15.25, y = 5.25 },
+    { name = '↓', index = 82, scan = 0xE050, x = 16.25, y = 5.25 },
+    { name = '→', index = 83, scan = 0xE04D, x = 17.25, y = 5.25 },
+]
+
+# ライト。効果の番号と分類、色を選べる効果は、公式ツールの LED の画面と同じ。
+# 行の右の英語は、公式ツールでの名前。
+[[tabs]]
+name = "ライト"
+
+[[tabs.cards]]
+title = "光り方"
+
+[[tabs.cards.settings]]
+type = "toggle"
+label = "キーボードのライト"
+editable = true
+help = ""
+offset = 1542
+
+[[tabs.cards.settings]]
+type = "level"
+label = "明るさ"
+editable = true
+help = "0%にすると、オンでも光りません。"
+offset = 1537
+
+[[tabs.cards.settings]]
+type = "level"
+label = "動きの速さ"
+editable = true
+help = "動きのある効果の速さです。"
+offset = 1539
+
+[[tabs.cards.settings]]
+type = "color"
+format = "hue_saturation"
+label = "ライトの色"
+editable = true
+help = "色を選べる効果のときだけ変えられます。"
+offset = 1540
+shown_when = { offset = 1538, values = [1, 5, 25, 11, 7, 9, 26, 27, 30, 33, 34, 35, 36, 37, 38, 39, 40, 43, 44] }
+
+[[tabs.cards]]
+title = "効果"
+
+[[tabs.cards.settings]]
+type = "choice"
+label = "光る模様や動き"
+editable = true
+help = "分類を選ぶと、その中の効果が出ます。「複数」は、続けて押したキーの分も同時に光ります。"
+offset = 1538
+options = [
+    { value = 1, group = "基本", label = "単色" }, # Solid Color
+    { value = 2, group = "基本", label = "文字キーとほかのキーを別の色に" }, # Alphas Mods
+    { value = 3, group = "基本", label = "上下のグラデーション" }, # Gradient Up / Down
+    { value = 4, group = "基本", label = "左右のグラデーション" }, # Gradient Left / Right
+    { value = 6, group = "波", label = "光の帯（鮮やかさ）" }, # Band Sat.
+    { value = 7, group = "波", label = "光の帯（明るさ）" }, # Band Val.
+    { value = 8, group = "波", label = "風車（鮮やかさ）" }, # Pinwheel Sat.
+    { value = 9, group = "波", label = "風車（明るさ）" }, # Pinwheel Val.
+    { value = 10, group = "波", label = "うずまき（鮮やかさ）" }, # Spiral Sat.
+    { value = 26, group = "波", label = "色の振り子" }, # Hue pendulum
+    { value = 27, group = "波", label = "色の波" }, # Hue wave
+    { value = 13, group = "虹", label = "左右に流れる" }, # Circle Left / Right
+    { value = 14, group = "虹", label = "上下に流れる" }, # Circle Up / Down
+    { value = 15, group = "虹", label = "矢印の形で流れる" }, # Rainbow Moving Chevron
+    { value = 16, group = "虹", label = "中心と外側の間を流れる" }, # Circle Out / In
+    { value = 17, group = "虹", label = "2か所の中心から流れる" }, # Circle Out / In Dual
+    { value = 18, group = "虹", label = "風車" }, # Circle Pinwheel
+    { value = 19, group = "虹", label = "うずまき" }, # Circle Spiral
+    { value = 20, group = "虹", label = "回る光（2本）" }, # Dual Beacon
+    { value = 21, group = "虹", label = "回る光" }, # Rainbow Beacon
+    { value = 22, group = "虹", label = "風車（複数）" }, # Rainbow Pinwheels
+    { value = 31, group = "押すと反応", label = "よく打つ場所ほど熱い色" }, # Typing Heatmap
+    { value = 33, group = "押すと反応", label = "押したキーだけ光る" }, # Solid Reactive Simple
+    { value = 34, group = "押すと反応", label = "押したキーの色が変わる" }, # Solid Reactive
+    { value = 35, group = "押すと反応", label = "まわりも光る" }, # Solid Reactive Wide
+    { value = 36, group = "押すと反応", label = "まわりも光る（複数）" }, # Solid Reactive Multi Wide
+    { value = 37, group = "押すと反応", label = "十字に光る" }, # Solid Reactive Cross
+    { value = 38, group = "押すと反応", label = "十字に光る（複数）" }, # Solid Reactive Multi Cross
+    { value = 39, group = "押すと反応", label = "十字に広がる" }, # Solid Reactive Nexus
+    { value = 40, group = "押すと反応", label = "十字に広がる（複数）" }, # Solid Reactive Multi Nexus
+    { value = 41, group = "押すと反応", label = "虹の波紋" }, # Splash
+    { value = 42, group = "押すと反応", label = "虹の波紋（複数）" }, # Multi Splash
+    { value = 43, group = "押すと反応", label = "単色の波紋" }, # Solid Splash
+    { value = 44, group = "押すと反応", label = "単色の波紋（複数）" }, # Solid Multi Splash
+    { value = 5, group = "呼吸", label = "ゆっくり明滅" }, # Breathing
+    { value = 11, group = "呼吸", label = "うずまき（明るさ）" }, # Spiral Val.
+    { value = 12, group = "呼吸", label = "全体の色が変わり続ける" }, # Circle All
+    { value = 25, group = "呼吸", label = "色が少しだけ揺れる" }, # Hue Breathing
+    { value = 23, group = "ランダム", label = "雨粒" }, # Raindrops
+    { value = 24, group = "ランダム", label = "雨粒（鮮やかさも変化）" }, # Jellybean Raindrops
+    { value = 28, group = "ランダム", label = "点の雨" }, # Pixel Rain
+    { value = 29, group = "ランダム", label = "点の流れ" }, # Pixel Flow
+    { value = 30, group = "ランダム", label = "模様が外へ広がる" }, # Pixel Fractal
+    { value = 32, group = "ランダム", label = "デジタルの雨" }, # Digital Rain
+]
+
+[[tabs.cards]]
+title = "ロックの表示"
+
+[[tabs.cards.settings]]
+type = "toggle"
+label = "ロック中のキーを光らせる"
+editable = true
+help = "Caps Lockなどがオンの間、下の色で知らせます。"
+offset = 1543
+
+[[tabs.cards.settings]]
+type = "color"
+format = "rgb"
+label = "Caps Lockの色"
+editable = true
+help = ""
+offset = 1544
+
+[[tabs.cards.settings]]
+type = "color"
+format = "rgb"
+label = "Scroll Lockの色"
+editable = true
+help = ""
+offset = 1547
+
+[[tabs.cards.settings]]
+type = "color"
+format = "rgb"
+label = "Windowsキーのロックの色"
+editable = true
+help = ""
+offset = 1550
+
+[[tabs.cards]]
+title = "プロファイルの色"
+
+[[tabs.cards.settings]]
+type = "color"
+format = "rgb"
+label = "プロファイル1の色"
+editable = true
+help = "どのプロファイルを使っているかを知らせる色です。"
+offset = 1553
+
+[[tabs.cards.settings]]
+type = "color"
+format = "rgb"
+label = "プロファイル2の色"
+editable = true
+help = ""
+offset = 1556
+
+[[tabs.cards.settings]]
+type = "color"
+format = "rgb"
+label = "プロファイル3の色"
+editable = true
+help = ""
+offset = 1559
+
+[[tabs]]
+name = "入力テスト"
+
+[[tabs.cards]]
+title = "キーの入力テスト"
+
+[[tabs.cards.settings]]
+type = "key_test"
+label = "キーの入力テスト"
+help = ""

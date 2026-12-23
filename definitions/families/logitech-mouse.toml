@@ -1,0 +1,115 @@
+# ロジクールのマウス
+#
+# 実機で確かめていないので、すべて「お試し」扱い。命令はプログラム側で決めている。
+# 参考にした公開資料（番号などの事実だけを使い、プログラムは写していない）：
+#   https://github.com/OpenMouse-Project/mouse-protocol
+#   https://github.com/libratbag/libratbag
+#   https://github.com/pwr-Solaar/Solaar
+
+maker = "ロジクール"
+kind = "mouse"
+vendor_id = 0x046D
+
+models = [
+    { name = "PRO X SUPERLIGHT（ケーブル）", products = [0xC094] },
+    { name = "PRO X SUPERLIGHT 2（ケーブル）", products = [0xC09B] },
+    { name = "PRO X SUPERLIGHT 2 DEX（ケーブル）", products = [0xC0A0] },
+    { name = "PRO X2 SUPERSTRIKE（ケーブル）", products = [0xC0A8] },
+    { name = "PRO 2（ケーブル）", products = [0xC09A] },
+    { name = "PRO Wireless（ケーブル）", products = [0xC088] },
+    { name = "PRO", products = [0xC085] },
+    { name = "PRO HERO", products = [0xC08C] },
+    { name = "G203 PRODIGY", products = [0xC084] },
+    { name = "G203 LIGHTSYNC", products = [0xC092] },
+    { name = "G102", products = [0xC089] },
+    { name = "G502", products = [0xC07D] },
+    { name = "G502 Proteus Spectrum", products = [0xC332] },
+    { name = "G502 HERO", products = [0xC08B] },
+    { name = "G502 LIGHTSPEED（ケーブル）", products = [0xC08D] },
+    { name = "G502 X", products = [0xC099] },
+    { name = "G502 X LIGHTSPEED（ケーブル）", products = [0xC098] },
+    { name = "G502 X PLUS（ケーブル）", products = [0xC095] },
+    { name = "G402", products = [0xC07E] },
+    { name = "G302", products = [0xC07F] },
+    { name = "G303", products = [0xC080] },
+    { name = "G303 Shroud Edition（ケーブル）", products = [0xC097] },
+    { name = "G403", products = [0xC083] },
+    { name = "G403 LIGHTSPEED（ケーブル）", products = [0xC082] },
+    { name = "G403 HERO", products = [0xC08F] },
+    { name = "G703（ケーブル）", products = [0xC087] },
+    { name = "G703 HERO（ケーブル）", products = [0xC090] },
+    { name = "G705（ケーブル）", products = [0xC096] },
+    { name = "G900（ケーブル）", products = [0xC081] },
+    { name = "G903（ケーブル）", products = [0xC086] },
+    { name = "G903 HERO（ケーブル）", products = [0xC091] },
+    { name = "MX518", products = [0xC08E] },
+    { name = "LIGHTSPEEDレシーバー", products = [0xC539, 0xC53A, 0xC53D, 0xC53F, 0xC541, 0xC543, 0xC545, 0xC547], with = { receiver = true } },
+    { name = "LIGHTSPEEDレシーバー", products = [0xC54D], with = { receiver = true, max_rate = 8000 } },
+    { name = "PRO X3 SUPERSTRIKE レシーバー", products = [0xC54F], with = { receiver = true, max_rate = 8000 } },
+    { name = "PRO X2 SUPERSTRIKE レシーバー", products = [0x40BD], with = { receiver = true, max_rate = 8000 } },
+    { name = "Logi Boltレシーバー", products = [0xC548], with = { receiver = true } },
+]
+
+[connection]
+protocol = "logitech-mouse"
+trial = true
+temporary = true
+usage_page = 0xFF00
+usage = 0x0002
+
+[[tabs]]
+name = "感度"
+
+[[tabs.cards]]
+title = "DPI（マウスの感度）"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "今のDPI（横）"
+help = "数字が大きいほど、少しの動きでカーソルが大きく動きます。変えると、縦も同じ値になります。電源を切ったり抜き差ししたりすると、元に戻ることがあります。"
+offset = 46
+range = { min = 100, steps = [{ until = 26000, step = 50 }] }
+same = 48
+
+[[tabs.cards.settings]]
+type = "value"
+label = "今のDPI（縦）"
+help = "縦の動きの感度です。"
+offset = 48
+
+[[tabs]]
+name = "パフォーマンス"
+
+[[tabs.cards]]
+title = "本体に保存した設定"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "オンボードメモリー"
+help = "オンの間は、マウス本体に保存した設定で動き、DPIやポーリングレートは変えられません。オンのままDPIやポーリングレートを変えると、自動でオフを選びます。オフの間は、本体に保存したボタンの割り当てやDPIの段階は使われません。保存した中身は消えず、オンに戻すとまた使えます。"
+offset = 44
+optional = true
+options = [1, 2]
+names = [{ value = 1, label = "オン" }, { value = 2, label = "オフ" }]
+blocks = { on = 1, off = 2, offsets = [42, 46, 48], note = "オンボードメモリーがオフの間は、本体に保存したボタンの割り当てやDPIの段階は使われません（保存した中身は消えません）。切り替えると、DPIやポーリングレートも一緒に変わることがあります。" }
+
+[[tabs.cards]]
+title = "通信"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "ポーリングレート"
+help = "1秒間に、マウスの動きをPCへ送る回数です。電源を切ったり抜き差ししたりすると、元に戻ることがあります。"
+offset = 42
+unit = " Hz"
+options = [125, 250, 500, 1000, 2000, 4000, 8000]
+
+[[tabs.cards]]
+title = "本体の情報"
+
+[[tabs.cards.settings]]
+type = "text"
+label = "マウスの名前"
+help = "機器が答えた名前です。"
+offset = 50
+size = 48

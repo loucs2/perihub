@@ -1,0 +1,123 @@
+# STORIA Mercury 65（英字配列）
+#
+# 命令、値の範囲、キーの場所は、公式ツールで使われているものと同じ。根拠は docs/storia-mercury-65.md。
+#   https://mercury65.i-chain.co.jp/
+# 実機で確かめていないので、書き込みは「お試し」扱い（trial）。確かめた版は writable_releases に書く。
+# offset、limits、キーの index は、src/storia.rs で決めた並びの番号。
+# index は「（公式の行−1）×17＋公式の列」。
+
+name = "Mercury 65"
+maker = "STORIA"
+kind = "keyboard"
+vendor_id = 0x0416
+product_id = 0x7372
+
+[connection]
+protocol = "storia-mercury"
+trial = true
+usage_page = 0xFF1B
+usage = 0x0091
+
+[[tabs]]
+name = "ラピッドトリガー"
+
+[[tabs.cards]]
+title = "キーの反応"
+
+[[tabs.cards.settings]]
+type = "keys"
+label = "変えたいキーを選んでください"
+editable = true
+help = "キーを押すと選べます。もう一度押すと外れます。"
+limits = 1564
+keys = [
+    { name = 'Esc', index = 0, x = 0.00, y = 0.0 },
+    { name = '1', index = 1, x = 1.00, y = 0.0 },
+    { name = '2', index = 2, x = 2.00, y = 0.0 },
+    { name = '3', index = 3, x = 3.00, y = 0.0 },
+    { name = '4', index = 4, x = 4.00, y = 0.0 },
+    { name = '5', index = 5, x = 5.00, y = 0.0 },
+    { name = '6', index = 6, x = 6.00, y = 0.0 },
+    { name = '7', index = 7, x = 7.00, y = 0.0 },
+    { name = '8', index = 8, x = 8.00, y = 0.0 },
+    { name = '9', index = 9, x = 9.00, y = 0.0 },
+    { name = '0', index = 10, x = 10.00, y = 0.0 },
+    { name = '-', index = 11, x = 11.00, y = 0.0 },
+    { name = '=', index = 12, x = 12.00, y = 0.0 },
+    { name = 'BS', index = 14, x = 13.00, y = 0.0, w = 2.00 },
+    { name = '`', index = 16, x = 15.00, y = 0.0 },
+    { name = 'Tab', index = 17, x = 0.00, y = 1.0, w = 1.50 },
+    { name = 'Q', index = 18, x = 1.50, y = 1.0 },
+    { name = 'W', index = 19, x = 2.50, y = 1.0 },
+    { name = 'E', index = 20, x = 3.50, y = 1.0 },
+    { name = 'R', index = 21, x = 4.50, y = 1.0 },
+    { name = 'T', index = 22, x = 5.50, y = 1.0 },
+    { name = 'Y', index = 23, x = 6.50, y = 1.0 },
+    { name = 'U', index = 24, x = 7.50, y = 1.0 },
+    { name = 'I', index = 25, x = 8.50, y = 1.0 },
+    { name = 'O', index = 26, x = 9.50, y = 1.0 },
+    { name = 'P', index = 27, x = 10.50, y = 1.0 },
+    { name = '[', index = 28, x = 11.50, y = 1.0 },
+    { name = ']', index = 29, x = 12.50, y = 1.0 },
+    { name = '\', index = 31, x = 13.50, y = 1.0, w = 1.50 },
+    { name = 'Del', index = 33, x = 15.00, y = 1.0 },
+    { name = 'Caps', index = 34, x = 0.00, y = 2.0, w = 1.73 },
+    { name = 'A', index = 36, x = 1.74, y = 2.0 },
+    { name = 'S', index = 37, x = 2.74, y = 2.0 },
+    { name = 'D', index = 38, x = 3.74, y = 2.0 },
+    { name = 'F', index = 39, x = 4.74, y = 2.0 },
+    { name = 'G', index = 40, x = 5.74, y = 2.0 },
+    { name = 'H', index = 41, x = 6.74, y = 2.0 },
+    { name = 'J', index = 42, x = 7.74, y = 2.0 },
+    { name = 'K', index = 43, x = 8.74, y = 2.0 },
+    { name = 'L', index = 44, x = 9.74, y = 2.0 },
+    { name = ';', index = 45, x = 10.74, y = 2.0 },
+    { name = "'", index = 46, x = 11.74, y = 2.0 },
+    { name = 'Enter', index = 48, x = 12.74, y = 2.0, w = 2.26 },
+    { name = 'PgUp', index = 50, x = 15.00, y = 2.0 },
+    { name = '左Shift', index = 51, x = 0.00, y = 3.0, w = 2.26 },
+    { name = 'Z', index = 53, x = 2.26, y = 3.0 },
+    { name = 'X', index = 54, x = 3.26, y = 3.0 },
+    { name = 'C', index = 55, x = 4.26, y = 3.0 },
+    { name = 'V', index = 56, x = 5.26, y = 3.0 },
+    { name = 'B', index = 57, x = 6.26, y = 3.0 },
+    { name = 'N', index = 58, x = 7.26, y = 3.0 },
+    { name = 'M', index = 59, x = 8.26, y = 3.0 },
+    { name = ',', index = 60, x = 9.26, y = 3.0 },
+    { name = '.', index = 61, x = 10.26, y = 3.0 },
+    { name = '/', index = 62, x = 11.26, y = 3.0 },
+    { name = '右Shift', index = 64, x = 12.26, y = 3.0, w = 1.73 },
+    { name = '↑', index = 66, x = 14.00, y = 3.0 },
+    { name = 'PgDn', index = 67, x = 15.00, y = 3.0 },
+    { name = '左Ctrl', index = 68, x = 0.00, y = 4.0, w = 1.31 },
+    { name = 'Win', index = 69, x = 1.32, y = 4.0, w = 1.31 },
+    { name = '左Alt', index = 70, x = 2.63, y = 4.0, w = 1.31 },
+    { name = 'Space', index = 74, x = 3.95, y = 4.0, w = 6.05 },
+    { name = '右Alt', index = 77, x = 10.00, y = 4.0 },
+    { name = 'Fn', index = 79, x = 11.00, y = 4.0 },
+    { name = '右Ctrl', index = 80, x = 12.00, y = 4.0 },
+    { name = '←', index = 82, x = 13.00, y = 4.0 },
+    { name = '↓', index = 83, x = 14.00, y = 4.0 },
+    { name = '→', index = 84, x = 15.00, y = 4.0 },
+]
+
+[[tabs]]
+name = "パフォーマンス"
+
+[[tabs.cards]]
+title = "通信"
+
+[[tabs.cards.settings]]
+type = "choice"
+label = "ポーリングレート"
+editable = true
+help = "1秒間に、キーの状態をPCへ送る回数です。"
+offset = 1562
+requires = 1563
+options = [
+    { value = 1, label = "1000 Hz" },
+    { value = 2, label = "2000 Hz" },
+    { value = 4, label = "4000 Hz" },
+    { value = 8, label = "8000 Hz" },
+]
+other = "公式ツールで選べない値（{}）"

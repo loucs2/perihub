@@ -1,0 +1,63 @@
+# ロジクールのキーボード（ケーブルでつないだとき）。ラピッドトリガーは資料がないので対象外
+#
+# 実機で確かめていないので、すべて「お試し」扱い。命令はプログラム側で決めている。
+# 参考にした公開資料（番号などの事実だけを使い、プログラムは写していない）：
+#   https://github.com/OpenMouse-Project/keyboard-protocol
+#   https://github.com/libratbag/libratbag
+#   https://github.com/pwr-Solaar/Solaar
+
+maker = "ロジクール"
+kind = "keyboard"
+vendor_id = 0x046D
+
+models = [
+    { name = "PRO X TKL RAPID", products = [0xC35B], with = { max_rate = 8000 } },
+    { name = "PRO X TKL（ケーブル）", products = [0xC352] },
+    { name = "PRO X 60（ケーブル）", products = [0xC351] },
+    { name = "G515 LIGHTSPEED TKL（ケーブル）", products = [0xC355] },
+    { name = "G515 TKL", products = [0xC358] },
+    { name = "G515 RAPID TKL", products = [0xC363] },
+    { name = "G915（ケーブル）", products = [0xC33E] },
+    { name = "G915 X", products = [0xC359] },
+    { name = "G915 X LIGHTSPEED（ケーブル）", products = [0xC356] },
+    { name = "G915 X LIGHTSPEED TKL（ケーブル）", products = [0xC357] },
+    { name = "G713", products = [0xC348] },
+    { name = "G715（ケーブル）", products = [0xC347] },
+    { name = "G316", products = [0xC366] },
+    { name = "G316 X", products = [0xC361] },
+    { name = "G517", products = [0xC35A] },
+]
+
+[connection]
+protocol = "logitech-keyboard"
+trial = true
+temporary = true
+usage_page = 0xFF00
+usage = 0x0002
+
+[[tabs]]
+name = "設定"
+
+[[tabs.cards]]
+title = "通信"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "ポーリングレート"
+help = "1秒間に、押したキーをPCへ送る回数です。電源を切ったり抜き差ししたりすると、元に戻ることがあります。"
+offset = 0
+unit = " Hz"
+optional = true
+options = [125, 250, 500, 1000, 2000, 4000, 8000]
+
+[[tabs.cards]]
+title = "ライト"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "明るさ"
+help = "0%は消灯です。電源を切ったり抜き差ししたりすると、元に戻ることがあります。"
+offset = 2
+unit = "%"
+optional = true
+range = { min = 0, steps = [{ until = 100, step = 1 }] }

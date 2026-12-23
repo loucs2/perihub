@@ -1,0 +1,139 @@
+# LAMZUのマウス（INCA 8K Receiverは lamzu-inca-8k.toml）
+#
+# 実機で確かめていないので、すべて「お試し」扱い。命令はプログラム側で決めている。
+# 参考にした公開資料（番号などの事実だけを使い、プログラムは写していない）：
+#   https://www.lamzu.net/
+#   https://github.com/OpenMouse-Project/mouse-protocol
+
+maker = "LAMZU"
+kind = "mouse"
+vendor_id = 0x37B0
+
+models = [
+    { name = "MAYA X（ケーブル）", products = [0x001C], vendor_id = 0x373E },
+    { name = "MAYA X 1Kレシーバー", products = [0x001D], vendor_id = 0x373E, with = { receiver = true } },
+    { name = "MAYA X 8Kレシーバー", products = [0x001E], vendor_id = 0x373E, with = { receiver = true, min_rate = 500, max_rate = 8000 } },
+    { name = "TACHI（ケーブル）", products = [0x0005] },
+    { name = "TACHI 1Kレシーバー", products = [0x000B], with = { receiver = true } },
+    { name = "TACHI 8Kレシーバー", products = [0x000C], with = { receiver = true, min_rate = 500, max_rate = 8000 } },
+    { name = "INCA（ケーブル）", products = [0x0009] },
+    { name = "INCA 1Kレシーバー", products = [0x000F], with = { receiver = true } },
+    { name = "MAYA（ケーブル）", products = [0x0011] },
+    { name = "MAYA 1Kレシーバー", products = [0x0013], with = { receiver = true } },
+    { name = "MAYA 8Kレシーバー", products = [0x0015], with = { receiver = true, min_rate = 500, max_rate = 8000 } },
+    { name = "PARO（ケーブル）", products = [0x0007] },
+    { name = "PARO 1Kレシーバー", products = [0x000D], with = { receiver = true } },
+    { name = "PARO 8Kレシーバー", products = [0x000E], with = { receiver = true, min_rate = 500, max_rate = 8000 } },
+    { name = "THORN（ケーブル）", products = [0x0017] },
+    { name = "THORN 1Kレシーバー", products = [0x0019], with = { receiver = true } },
+    { name = "THORN 8Kレシーバー", products = [0x001B], with = { receiver = true, min_rate = 500, max_rate = 8000 } },
+    { name = "THORN V2（ケーブル）", products = [0x0021] },
+    { name = "THORN V2 1Kレシーバー", products = [0x0003], with = { receiver = true } },
+    { name = "THORN V2 8Kレシーバー", products = [0x0023], with = { receiver = true, min_rate = 500, max_rate = 8000 } },
+    { name = "TACHI LITE（ケーブル）", products = [0x001C] },
+    { name = "TACHI LITE 8Kレシーバー", products = [0x001E], with = { receiver = true, min_rate = 500, max_rate = 8000 } },
+    { name = "MAYA X V2（ケーブル）", products = [0x001F] },
+    { name = "ATLANTIS OG CHAMPION（ケーブル）", products = [0x0025] },
+    { name = "ATLANTIS OG CHAMPION 8Kレシーバー", products = [0x0027], with = { receiver = true, min_rate = 500, max_rate = 8000 } },
+    { name = "ATLANTIS MINI（ケーブル）", products = [0x0028] },
+    { name = "ATLANTIS MINI 1Kレシーバー", products = [0x002B], with = { receiver = true } },
+    { name = "ATLANTIS MINI 8Kレシーバー", products = [0x002A], with = { receiver = true, min_rate = 500, max_rate = 8000 } },
+    { name = "MAYA M（ケーブル）", products = [0x002C] },
+    { name = "MAYA M / THORN V2（54H20） レシーバー", products = [0x002E], with = { receiver = true, min_rate = 500, max_rate = 8000 } },
+    { name = "THORN V2（54H20）（ケーブル）", products = [0x0030], with = { min_rate = 500, max_rate = 8000 } },
+    { name = "THORN V2（54H20） 8Kレシーバー", products = [0x0032], with = { receiver = true, min_rate = 500, max_rate = 8000 } },
+    { name = "THORN V2（54H20）（ケーブル）", products = [0x0040], with = { min_rate = 500, max_rate = 8000 } },
+    { name = "DM198（ケーブル）", products = [0x0034, 0x0038] },
+    { name = "DM198 / MAYA / ORCUS レシーバー", products = [0x0036], with = { receiver = true, min_rate = 500, max_rate = 8000 } },
+    { name = "MAYA X（54H20）（ケーブル）", products = [0x003A], with = { min_rate = 500, max_rate = 8000 } },
+    { name = "MAYA X（54H20） 8Kレシーバー", products = [0x003B], with = { receiver = true, min_rate = 500, max_rate = 8000 } },
+    { name = "MAYA（54H20）（ケーブル）", products = [0x003C], with = { min_rate = 500, max_rate = 8000 } },
+    { name = "ORCUS（ケーブル）", products = [0x0042] },
+    { name = "MAYA X（LM20）（ケーブル）", products = [0x0044], with = { min_rate = 500, max_rate = 8000 } },
+    { name = "LM20の機種（MAYA X、MAYA、INCA V2など） レシーバー", products = [0x0048], with = { receiver = true, min_rate = 500, max_rate = 8000 } },
+    { name = "MAYA M（LM20）（ケーブル）", products = [0x0052], with = { min_rate = 500, max_rate = 8000 } },
+    { name = "MAYA（LM20）（ケーブル）", products = [0x0050], with = { min_rate = 500, max_rate = 8000 } },
+    { name = "ORCUS V2（ケーブル）", products = [0x0056] },
+    { name = "LX11（ケーブル）", products = [0x0058] },
+    { name = "INCA V2（ケーブル）", products = [0x005A] },
+    { name = "MINI（LM20）（ケーブル）", products = [0x0046], with = { min_rate = 500, max_rate = 8000 } },
+    { name = "MINI（LM20） 8Kレシーバー", products = [0x0054], with = { receiver = true, min_rate = 500, max_rate = 8000 } },
+    { name = "MAYA X V2 レシーバー", products = [0x0016], vendor_id = 0x373E, with = { receiver = true } },
+]
+
+[connection]
+protocol = "aurora"
+trial = true
+usage_page = 0xFFFF
+usage = 0x0000
+
+[[tabs]]
+name = "感度"
+
+[[tabs.cards]]
+title = "DPI（マウスの感度）"
+
+[[tabs.cards.settings]]
+type = "dpi_levels"
+label = "段階ごとの感度"
+help = "DPIボタンを押すと切り替わります。"
+requires = 1
+count_offset = 1
+selected_offset = 0
+offset = 2
+levels = 6
+editable = true
+fixed_count = true
+range = { min = 50, steps = [{ until = 26000, step = 50 }] }
+
+[[tabs]]
+name = "パフォーマンス"
+
+[[tabs.cards]]
+title = "通信"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "ポーリングレート"
+help = "1秒間に、マウスの動きをPCへ送る回数です。"
+offset = 42
+unit = " Hz"
+options = [125, 250, 500, 1000, 2000, 4000, 8000]
+
+[[tabs.cards]]
+title = "本体の情報"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "マウスの種類"
+help = "受信機と組になっているマウスです。"
+offset = 44
+optional = true
+names = [
+    { value = 0x801C, label = "MAYA X" },
+    { value = 0x0005, label = "TACHI" },
+    { value = 0x0009, label = "INCA" },
+    { value = 0x0011, label = "MAYA" },
+    { value = 0x0007, label = "PARO" },
+    { value = 0x0017, label = "THORN" },
+    { value = 0x0021, label = "THORN V2" },
+    { value = 0x001C, label = "TACHI LITE" },
+    { value = 0x001F, label = "MAYA X V2" },
+    { value = 0x0025, label = "ATLANTIS OG CHAMPION" },
+    { value = 0x0028, label = "ATLANTIS MINI" },
+    { value = 0x002C, label = "MAYA M" },
+    { value = 0x0030, label = "THORN V2（54H20）" },
+    { value = 0x0040, label = "THORN V2（54H20）" },
+    { value = 0x0034, label = "DM198" },
+    { value = 0x0038, label = "DM198" },
+    { value = 0x003A, label = "MAYA X（54H20）" },
+    { value = 0x003C, label = "MAYA（54H20）" },
+    { value = 0x0042, label = "ORCUS" },
+    { value = 0x0044, label = "MAYA X（LM20）" },
+    { value = 0x0052, label = "MAYA M（LM20）" },
+    { value = 0x0050, label = "MAYA（LM20）" },
+    { value = 0x0056, label = "ORCUS V2" },
+    { value = 0x0058, label = "LX11" },
+    { value = 0x005A, label = "INCA V2" },
+    { value = 0x0046, label = "MINI（LM20）" },
+]

@@ -1,0 +1,76 @@
+# ASUS（ROGとTUF GAMING）のマウス
+#
+# 実機で確かめていないので、すべて「お試し」扱い。命令はプログラム側で決めている。
+# 参考にした公開資料（番号などの事実だけを使い、プログラムは写していない）：
+#   https://github.com/seerge/g-helper
+#   https://github.com/libratbag/libratbag
+#   https://github.com/OpenMouse-Project/mouse-protocol
+
+maker = "ASUS"
+kind = "mouse"
+vendor_id = 0x0B05
+
+models = [
+    { name = "ROG Harpe Ace Aim Lab Edition（ケーブル）", products = [0x1A92], with = { levels = 4, dpi_step = 50, split_dpi = true, dpi_colors = true } },
+    { name = "ROG Harpe Ace Aim Lab Edition レシーバー", products = [0x1A94], with = { receiver = true, levels = 4, dpi_step = 50, split_dpi = true, dpi_colors = true } },
+    { name = "ROG Harpe Ace Mini（ケーブル）", products = [0x1B63], with = { levels = 4, dpi_step = 50, split_dpi = true, dpi_colors = true } },
+    { name = "ROG Keris Wireless AimPoint（ケーブル）", products = [0x1A66], with = { levels = 4, dpi_step = 50, split_dpi = true, dpi_colors = true } },
+    { name = "ROG Keris Wireless AimPoint レシーバー", products = [0x1A68], with = { receiver = true, levels = 4, dpi_step = 50, split_dpi = true, dpi_colors = true } },
+    { name = "ROG Keris Wireless（ケーブル）", products = [0x195E], with = { levels = 4, dpi_step = 100, fixed_selected = true, max_dpi = 16000 } },
+    { name = "ROG Keris Wireless レシーバー", products = [0x1960], with = { receiver = true, levels = 4, dpi_step = 100, fixed_selected = true, max_dpi = 16000 } },
+    { name = "ROG Keris", products = [0x195C], with = { levels = 4, dpi_step = 100, fixed_selected = true, max_dpi = 16000 } },
+    { name = "ROG Gladius III Wireless AimPoint（ケーブル）", products = [0x1A70], with = { levels = 4, dpi_step = 50, split_dpi = true, dpi_colors = true } },
+    { name = "ROG Gladius III Wireless AimPoint レシーバー", products = [0x1A72], with = { receiver = true, levels = 4, dpi_step = 50, split_dpi = true, dpi_colors = true } },
+    { name = "ROG Gladius II", products = [0x1845], with = { levels = 2, dpi_step = 100, max_dpi = 12000 } },
+    { name = "ROG Gladius II Origin", products = [0x1877, 0x18CD], with = { levels = 2, dpi_step = 100, max_dpi = 12000 } },
+    { name = "ROG Chakram（ケーブル）", products = [0x18E3], with = { levels = 4, dpi_step = 100, fixed_selected = true, max_dpi = 16000 } },
+    { name = "ROG Chakram レシーバー", products = [0x18E5], with = { receiver = true, levels = 4, dpi_step = 100, fixed_selected = true, max_dpi = 16000 } },
+    { name = "ROG Chakram Core", products = [0x1958], with = { levels = 4, dpi_step = 100, fixed_selected = true, max_dpi = 16000 } },
+    { name = "ROG Spatha X（ケーブル）", products = [0x1977], with = { levels = 4, dpi_step = 50, split_dpi = true, dpi_colors = true, max_dpi = 19000 } },
+    { name = "ROG Spatha X レシーバー", products = [0x1979], with = { receiver = true, levels = 4, dpi_step = 50, split_dpi = true, dpi_colors = true, max_dpi = 19000 } },
+    { name = "ROG Strix Impact III", products = [0x1A88], with = { levels = 4, dpi_step = 50, max_dpi = 12000 } },
+    { name = "ROG Strix Impact", products = [0x1847], with = { levels = 2, dpi_step = 50, max_dpi = 5000 } },
+    { name = "ROG Pugio", products = [0x1846], with = { levels = 2, dpi_step = 50, max_dpi = 7200 } },
+    { name = "TUF GAMING M3", products = [0x1910], with = { levels = 4, dpi_step = 100, max_dpi = 7000 } },
+    { name = "TUF GAMING M3 Gen II", products = [0x1A9B], with = { levels = 4, dpi_step = 50, dpi_colors = true, fixed_selected = true, max_dpi = 8000 } },
+    { name = "TUF GAMING M5", products = [0x1898], with = { levels = 2, dpi_step = 100, max_dpi = 6200 } },
+]
+
+[connection]
+protocol = "asus"
+trial = true
+usage_page = 0xFF01
+usage = 0x0001
+
+[[tabs]]
+name = "感度"
+
+[[tabs.cards]]
+title = "DPI（マウスの感度）"
+
+[[tabs.cards.settings]]
+type = "dpi_levels"
+label = "段階ごとの感度"
+help = "DPIボタンを押すと切り替わります。"
+requires = 1
+count_offset = 1
+selected_offset = 0
+offset = 2
+levels = 4
+editable = true
+fixed_count = true
+range = { min = 100, steps = [{ until = 26000, step = 50 }] }
+
+[[tabs]]
+name = "パフォーマンス"
+
+[[tabs.cards]]
+title = "通信"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "ポーリングレート"
+help = "1秒間に、マウスの動きをPCへ送る回数です。"
+offset = 42
+unit = " Hz"
+options = [125, 250, 500, 1000, 2000, 4000, 8000]

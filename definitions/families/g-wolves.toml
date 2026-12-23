@@ -1,0 +1,85 @@
+# G-Wolvesのマウス（16バイト方式）
+#
+# 実機で確かめていないので、すべて「お試し」扱い。命令はプログラム側で決めている。
+# 参考にした公開資料（番号などの事実だけを使い、プログラムは写していない）：
+#   https://github.com/OpenMouse-Project/mouse-protocol
+
+maker = "G-Wolves"
+kind = "mouse"
+vendor_id = 0x33E4
+
+models = [
+    { name = "8Kレシーバー", products = [0x3854], with = { receiver = true, max_rate = 8000 } },
+    { name = "HTX Ultra（ケーブル）", products = [0x5618, 0x5619] },
+    { name = "HTS Plus Pro（ケーブル）", products = [0x5219] },
+    { name = "HTS Plus（ケーブル）", products = [0x5418, 0x5419] },
+    { name = "Lycan（ケーブル）", products = [0x4718, 0x4719] },
+    { name = "Fenrir Pro（ケーブル）", products = [0x3619] },
+    { name = "HTX Mini（ケーブル）", products = [0x2719] },
+    { name = "WARG（ケーブル）", products = [0x4219] },
+    { name = "HTX Mini Asym（ケーブル）", products = [0x2619] },
+    { name = "Fenrir Asym（ケーブル）", products = [0x3519] },
+]
+
+[connection]
+protocol = "compx-gwolves"
+trial = true
+usage_page = 0xFF02
+usage = 0x0002
+
+[[tabs]]
+name = "感度"
+
+[[tabs.cards]]
+title = "DPI（マウスの感度）"
+
+[[tabs.cards.settings]]
+type = "dpi_levels"
+label = "段階ごとの感度"
+help = "DPIボタンを押すと切り替わります。"
+requires = 1
+count_offset = 1
+selected_offset = 0
+offset = 2
+levels = 8
+editable = true
+fixed_count = true
+range = { min = 50, steps = [{ until = 26000, step = 50 }] }
+
+[[tabs]]
+name = "パフォーマンス"
+
+[[tabs.cards]]
+title = "通信"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "ポーリングレート"
+help = "1秒間に、マウスの動きをPCへ送る回数です。"
+offset = 42
+unit = " Hz"
+options = [125, 250, 500, 1000, 2000, 4000, 8000]
+
+[[tabs.cards]]
+title = "本体の情報"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "マウスの種類"
+help = "受信機と組になっているマウスです。"
+offset = 44
+optional = true
+names = [
+    { value = 0x0002, label = "HTS Plus" },
+    { value = 0x0008, label = "HTS Plus" },
+    { value = 0x0004, label = "Lycan" },
+    { value = 0x0006, label = "Lycan" },
+    { value = 0x0005, label = "HTX Ultra" },
+    { value = 0x0007, label = "HTX Ultra" },
+    { value = 0x0009, label = "Fenrir Pro" },
+    { value = 0x000A, label = "HTX Mini" },
+    { value = 0x000B, label = "HTS Plus Pro" },
+    { value = 0x000C, label = "WARG" },
+    { value = 0x000D, label = "HTX Mini Asym" },
+    { value = 0x0011, label = "Fenrir Asym" },
+]

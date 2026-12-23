@@ -1,0 +1,53 @@
+# HITSCAN HYPERLIGHT X / N（ケーブルでつないだとき）
+#
+# 実機で確かめていないので、すべて「お試し」扱い。命令はプログラム側で決めている。
+# 参考にした公開資料（番号などの事実だけを使い、プログラムは写していない）：
+#   https://github.com/OpenMouse-Project/mouse-protocol
+
+maker = "HITSCAN"
+kind = "mouse"
+vendor_id = 0x3770
+
+models = [
+    { name = "HYPERLIGHT X（ケーブル）", products = [0x0136], with = { min_rate = 500, max_rate = 8000 } },
+    { name = "HYPERLIGHT N（ケーブル）", products = [0x0194], with = { min_rate = 500, max_rate = 8000 } },
+]
+
+[connection]
+protocol = "aurora"
+trial = true
+usage_page = 0xFFFF
+usage = 0x0000
+
+[[tabs]]
+name = "感度"
+
+[[tabs.cards]]
+title = "DPI（マウスの感度）"
+
+[[tabs.cards.settings]]
+type = "dpi_levels"
+label = "段階ごとの感度"
+help = "DPIボタンを押すと切り替わります。"
+requires = 1
+count_offset = 1
+selected_offset = 0
+offset = 2
+levels = 6
+editable = true
+fixed_count = true
+range = { min = 50, steps = [{ until = 26000, step = 50 }] }
+
+[[tabs]]
+name = "パフォーマンス"
+
+[[tabs.cards]]
+title = "通信"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "ポーリングレート"
+help = "1秒間に、マウスの動きをPCへ送る回数です。"
+offset = 42
+unit = " Hz"
+options = [125, 250, 500, 1000, 2000, 4000, 8000]

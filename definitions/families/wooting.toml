@@ -1,0 +1,69 @@
+# Wootingのキーボード（磁気式）
+#
+# 安全な書き方を確かめられないので、読み取り専用。命令はプログラム側で決めている。
+# 参考にした公開資料（番号などの事実だけを使い、プログラムは写していない）：
+#   https://github.com/OpenMouse-Project/keyboard-protocol
+
+maker = "Wooting"
+kind = "keyboard"
+vendor_id = 0x31E3
+
+models = [
+    { name = "Two HE（ARM）", products = [0x1230], variants = true },
+    { name = "60HE（ARM）", products = [0x1310], variants = true },
+    { name = "60HE+", products = [0x1320], variants = true },
+    { name = "60HE v2", products = [0x1340], variants = true },
+    { name = "80HE", products = [0x1400], variants = true },
+    { name = "80HE+", products = [0x1410], variants = true },
+    { name = "UwU", products = [0x1500], variants = true },
+    { name = "UwU RGB", products = [0x1510], variants = true },
+]
+
+[connection]
+protocol = "wooting"
+usage_page = 0xFF55
+usage = 0x0001
+
+[[tabs]]
+name = "キーの反応"
+
+[[tabs.cards]]
+title = "反応の深さ"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "作動点"
+help = "キーを、どこまで押したら反応するかです。"
+offset = 2
+divide = 1000
+unit = " mm"
+
+[[tabs.cards]]
+title = "ラピッドトリガー"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "ラピッドトリガー"
+help = "深さに関係なく、押した・離した動きですぐ反応する機能です。"
+offset = 4
+names = [
+    { value = 0x0000, label = "オフ" },
+    { value = 0x0001, label = "オン" },
+]
+
+[[tabs.cards.settings]]
+type = "value"
+label = "感度"
+help = "小さいほど、少しの指の動きに反応します。"
+offset = 6
+divide = 1000
+unit = " mm"
+
+[[tabs.cards]]
+title = "本体の情報"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "使用中のプロファイル"
+help = "このプロファイルの設定を表示しています。"
+offset = 0

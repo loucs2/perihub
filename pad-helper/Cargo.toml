@@ -1,0 +1,8 @@
+[package]
+name = "perihub-pad"
+version = "0.1.0"
+edition = "2024"
+description = "GameSirの公式ソフトの部品を使って、コントローラーの設定を読む補助プログラム"
+
+# 本体とは別に、32ビットでビルドするため
+[workspace]

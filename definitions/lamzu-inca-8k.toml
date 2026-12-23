@@ -1,0 +1,85 @@
+# LAMZU INCA 8K Receiver（無線の受信機）
+#
+# 命令と値の範囲は、公式ツールで使われているものと同じ。根拠は docs/lamzu-inca-8k.md。
+#   https://www.lamzu.net/
+# 実機で確かめていないので、書き込みは「お試し」扱い（trial）。確かめた版は writable_releases に書く。
+# offset は、src/lamzu.rs で決めた並びの番号。
+
+name = "INCA 8K"
+maker = "LAMZU"
+kind = "mouse"
+vendor_id = 0x37B0
+product_id = 0x0010
+# 動作を確かめるまでは、マウスの電源が切れていても一覧に出し、理由を見られるようにする
+# （確かめたら wireless = true にする）
+
+[connection]
+protocol = "lamzu-aurora"
+trial = true
+usage_page = 0xFFFF
+usage = 0x0000
+
+[[tabs]]
+name = "感度"
+
+[[tabs.cards]]
+title = "DPI（マウスの感度）"
+
+[[tabs.cards.settings]]
+type = "dpi_levels"
+label = "段階ごとの感度"
+help = "数字が大きいほど、少しの動きでカーソルが大きく動きます。"
+count_offset = 2
+selected_offset = 1
+offset = 3
+levels = 5
+editable = true
+fixed_count = true
+range = { min = 50, steps = [{ until = 30000, step = 50 }] }
+
+[[tabs]]
+name = "パフォーマンス"
+
+[[tabs.cards]]
+title = "通信"
+
+[[tabs.cards.settings]]
+type = "choice"
+label = "ポーリングレート"
+editable = true
+help = "1秒間に、マウスの動きをPCへ送る回数です。"
+offset = 28
+options = [
+    { value = 2, label = "500 Hz" },
+    { value = 1, label = "1000 Hz" },
+    { value = 32, label = "2000 Hz" },
+    { value = 64, label = "4000 Hz" },
+    { value = 128, label = "8000 Hz" },
+]
+other = "公式ツールで選べない値（{}）"
+
+[[tabs.cards]]
+title = "本体の情報"
+
+[[tabs.cards.settings]]
+type = "choice"
+label = "使用中のプロファイル"
+help = "このプロファイルの設定を表示しています。"
+offset = 0
+options = [
+    { value = 1, label = "プロファイル1" },
+    { value = 2, label = "プロファイル2" },
+    { value = 3, label = "プロファイル3" },
+]
+
+[[tabs.cards.settings]]
+type = "choice"
+label = "センサー"
+help = "マウスの動きを読み取る部品です。"
+offset = 29
+options = [
+    { value = 1, label = "3395" },
+    { value = 2, label = "3950" },
+    { value = 4, label = "3955" },
+]
+other = "種類がわかりません（{}）"

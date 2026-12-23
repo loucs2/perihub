@@ -1,0 +1,163 @@
+# Razerのマウス
+#
+# 実機で確かめていないので、すべて「お試し」扱い。命令はプログラム側で決めている。
+# 参考にした公開資料（番号などの事実だけを使い、プログラムは写していない）：
+#   https://github.com/OpenMouse-Project/mouse-protocol
+#   https://github.com/openrazer/openrazer
+
+maker = "Razer"
+kind = "mouse"
+vendor_id = 0x1532
+
+models = [
+    { name = "Viper V4 Pro（ケーブル）", products = [0x00E5], with = { transactions = [0x1F, 0x1F], fast_rate = true, interface = 3, max_rate = 8000 } },
+    { name = "Viper V4 Pro レシーバー", products = [0x00E6], with = { receiver = true, transactions = [0x1F, 0x1F], fast_rate = true, interface = 3, max_rate = 8000 } },
+    { name = "Viper V3 Pro（ケーブル）", products = [0x00C0], with = { transactions = [0x1F, 0x1F] } },
+    { name = "Viper V3 Pro レシーバー", products = [0x00C1], with = { receiver = true, transactions = [0x1F, 0x1F], fast_rate = true, max_rate = 8000 } },
+    { name = "Viper V3 Pro SE（ケーブル）", products = [0x00DE], with = { transactions = [0x1F, 0x1F] } },
+    { name = "Viper V3 Pro SE レシーバー", products = [0x00DF], with = { receiver = true, transactions = [0x1F, 0x1F] } },
+    { name = "Viper V3 HyperSpeed レシーバー", products = [0x00B8], with = { receiver = true, transactions = [0x1F, 0x1F] } },
+    { name = "Viper V2 Pro（ケーブル）", products = [0x00A5], with = { transactions = [0x1F, 0x1F] } },
+    { name = "Viper V2 Pro レシーバー", products = [0x00A6], with = { receiver = true, transactions = [0x1F, 0x1F] } },
+    { name = "Viper Mini SE（ケーブル）", products = [0x009E], with = { transactions = [0x1F, 0x1F], fast_rate = true, max_rate = 8000 } },
+    { name = "Viper Mini SE レシーバー", products = [0x009F], with = { receiver = true, transactions = [0x1F, 0x1F], fast_rate = true, max_rate = 8000 } },
+    { name = "Viper", products = [0x0078], with = { transactions = [0xFF, 0xFF], max_dpi = 16000 } },
+    { name = "Viper Ultimate（ケーブル）", products = [0x007A], with = { transactions = [0xFF, 0xFF], max_dpi = 20000 } },
+    { name = "Viper Ultimate レシーバー", products = [0x007B], with = { receiver = true, transactions = [0xFF, 0xFF], max_dpi = 20000 } },
+    { name = "Viper Mini", products = [0x008A], with = { transactions = [0xFF, 0xFF], max_dpi = 8500 } },
+    { name = "Viper 8KHz", products = [0x0091], with = { transactions = [0xFF, 0xFF], fast_rate = true, max_dpi = 20000, max_rate = 8000 } },
+    { name = "DeathAdder V4 Pro（ケーブル）", products = [0x00BE], with = { transactions = [0x1F, 0x1F], fast_rate = true, interface = 3, max_rate = 8000 } },
+    { name = "DeathAdder V4 Pro レシーバー", products = [0x00BF], with = { receiver = true, transactions = [0x1F, 0x1F], fast_rate = true, interface = 3, max_rate = 8000 } },
+    { name = "DeathAdder V4 Pro カーボン版（ケーブル）", products = [0x00EF], with = { transactions = [0x1F, 0x1F], fast_rate = true, interface = 3, max_rate = 8000 } },
+    { name = "DeathAdder V4 Pro カーボン版 レシーバー", products = [0x00F0], with = { receiver = true, transactions = [0x1F, 0x1F], fast_rate = true, interface = 3, max_rate = 8000 } },
+    { name = "DeathAdder V3", products = [0x00B2], with = { transactions = [0x1F, 0x1F], fast_rate = true, max_rate = 8000 } },
+    { name = "DeathAdder V3 Pro（ケーブル）", products = [0x00B6], with = { transactions = [0x1F, 0x1F] } },
+    { name = "DeathAdder V3 Pro レシーバー", products = [0x00B7], with = { receiver = true, transactions = [0x1F, 0x1F] } },
+    { name = "DeathAdder V3 Pro（新しい版）（ケーブル）", products = [0x00C2], with = { transactions = [0x1F, 0x1F] } },
+    { name = "DeathAdder V3 Pro（新しい版） レシーバー", products = [0x00C3], with = { receiver = true, transactions = [0x1F, 0x1F], fast_rate = true, max_rate = 8000 } },
+    { name = "DeathAdder V3 HyperSpeed（ケーブル）", products = [0x00C4], with = { transactions = [0x1F, 0x1F] } },
+    { name = "DeathAdder V3 HyperSpeed レシーバー", products = [0x00C5], with = { receiver = true, transactions = [0x1F, 0x1F] } },
+    { name = "DeathAdder V2 Pro（ケーブル）", products = [0x007C], with = { transactions = [0xFF, 0x3F], max_dpi = 20000 } },
+    { name = "DeathAdder V2 Pro レシーバー", products = [0x007D], with = { receiver = true, transactions = [0xFF, 0x3F], max_dpi = 20000 } },
+    { name = "DeathAdder V2 Mini", products = [0x008C], with = { transactions = [0xFF, 0x3F], max_dpi = 8500 } },
+    { name = "DeathAdder V2 X HyperSpeed レシーバー", products = [0x009C], with = { receiver = true, transactions = [0x1F, 0x1F], max_dpi = 14000 } },
+    { name = "Cobra Pro（ケーブル）", products = [0x00AF], with = { transactions = [0x1F, 0x1F] } },
+    { name = "Cobra Pro レシーバー", products = [0x00B0], with = { receiver = true, transactions = [0x1F, 0x1F] } },
+    { name = "Cobra HyperSpeed（ケーブル）", products = [0x00DA], with = { transactions = [0x1F, 0x1F] } },
+    { name = "Cobra HyperSpeed レシーバー", products = [0x00DB], with = { receiver = true, transactions = [0x1F, 0x1F] } },
+    { name = "Cobra", products = [0x00A3], with = { transactions = [0xFF, 0xFF], max_dpi = 8500 } },
+    { name = "Basilisk V3", products = [0x0099], with = { transactions = [0xFF, 0x1F] } },
+    { name = "Basilisk V3 Pro（ケーブル）", products = [0x00AA], with = { transactions = [0x1F, 0x1F] } },
+    { name = "Basilisk V3 Pro レシーバー", products = [0x00AB], with = { receiver = true, transactions = [0x1F, 0x1F] } },
+    { name = "Basilisk V3 35K", products = [0x00CB], with = { transactions = [0x1F, 0x1F] } },
+    { name = "Basilisk V3 Pro 35K（ケーブル）", products = [0x00CC], with = { transactions = [0x1F, 0x1F] } },
+    { name = "Basilisk V3 Pro 35K レシーバー", products = [0x00CD], with = { receiver = true, transactions = [0x1F, 0x1F] } },
+    { name = "Basilisk V3 Pro 35K Phantom Green（ケーブル）", products = [0x00D6], with = { transactions = [0x1F, 0x1F] } },
+    { name = "Basilisk V3 Pro 35K Phantom Green レシーバー", products = [0x00D7], with = { receiver = true, transactions = [0x1F, 0x1F] } },
+    { name = "Basilisk V3 X HyperSpeed レシーバー", products = [0x00B9], with = { receiver = true, transactions = [0x1F, 0x1F], max_dpi = 18000 } },
+    { name = "Naga Pro（ケーブル）", products = [0x008F], with = { transactions = [0x1F, 0x1F], max_dpi = 20000 } },
+    { name = "Naga Pro レシーバー", products = [0x0090], with = { receiver = true, transactions = [0x1F, 0x1F], max_dpi = 20000 } },
+    { name = "Naga V2 Pro（ケーブル）", products = [0x00A7], with = { transactions = [0x1F, 0x1F] } },
+    { name = "Naga V2 Pro レシーバー", products = [0x00A8], with = { receiver = true, transactions = [0x1F, 0x1F] } },
+    { name = "Naga V2 HyperSpeed レシーバー", products = [0x00B4], with = { receiver = true, transactions = [0x1F, 0x1F] } },
+    { name = "Naga V3 Pro（ケーブル）", products = [0x00E7], with = { transactions = [0x1F, 0x1F] } },
+    { name = "Naga V3 Pro レシーバー", products = [0x00E8], with = { receiver = true, transactions = [0x1F, 0x1F] } },
+    { name = "Orochi V2 レシーバー", products = [0x0094], with = { receiver = true, transactions = [0x1F, 0x1F], max_dpi = 18000 } },
+    { name = "HyperPolling Wireless Dongle", products = [0x00B3], with = { receiver = true, transactions = [0x1F, 0x1F], fast_rate = true, max_rate = 8000 } },
+    { name = "Pro Click（ケーブル）", products = [0x0080], with = { transactions = [0x1F, 0x1F], max_dpi = 16000 } },
+    { name = "Pro Click レシーバー", products = [0x0077], with = { receiver = true, transactions = [0x1F, 0x1F], max_dpi = 16000 } },
+    { name = "Pro Click Mini レシーバー", products = [0x009A], with = { receiver = true, transactions = [0x1F, 0x1F], max_dpi = 12000 } },
+    { name = "Pro Click V2（ケーブル）", products = [0x00D0], with = { transactions = [0x1F, 0x1F], max_dpi = 20000 } },
+    { name = "Pro Click V2 レシーバー", products = [0x00D1], with = { receiver = true, transactions = [0x1F, 0x1F], max_dpi = 20000 } },
+    { name = "Pro Click V2 Vertical（ケーブル）", products = [0x00C7], with = { transactions = [0x1F, 0x1F], max_dpi = 20000 } },
+    { name = "Pro Click V2 Vertical レシーバー", products = [0x00C8], with = { receiver = true, transactions = [0x1F, 0x1F], max_dpi = 20000 } },
+    { name = "Orochi V2 2026 レシーバー", products = [0x00E0], with = { receiver = true, transactions = [0x1F, 0x1F], max_dpi = 18000 } },
+    { name = "Basilisk Mobile（ケーブル）", products = [0x00D3], with = { transactions = [0x1F, 0x1F], max_dpi = 18000 } },
+    { name = "Basilisk Mobile レシーバー", products = [0x00D4], with = { receiver = true, transactions = [0x1F, 0x1F], max_dpi = 18000 } },
+    { name = "Naga X", products = [0x0096], with = { transactions = [0xFF, 0x1F], max_dpi = 18000 } },
+    { name = "DeathAdder V2 Lite", products = [0x00A1], with = { transactions = [0xFF, 0x1F], max_dpi = 8500 } },
+    { name = "Atheris レシーバー", products = [0x0062], with = { receiver = true, transactions = [0xFF, 0x1F], max_dpi = 7200 } },
+    { name = "Basilisk Essential", products = [0x0065], with = { transactions = [0xFF, 0x3F], max_dpi = 6400 } },
+    { name = "Lancehead（ケーブル）", products = [0x0059], with = { transactions = [0xFF, 0x3F], max_dpi = 16000 } },
+    { name = "Lancehead レシーバー", products = [0x005A], with = { receiver = true, transactions = [0xFF, 0x3F], max_dpi = 16000 } },
+    { name = "Lancehead TE", products = [0x0060], with = { transactions = [0xFF, 0x3F], max_dpi = 16000 } },
+    { name = "Lancehead Wireless（ケーブル）", products = [0x0070], with = { transactions = [0xFF, 0x3F], max_dpi = 16000 } },
+    { name = "Lancehead Wireless レシーバー", products = [0x006F], with = { receiver = true, transactions = [0xFF, 0x3F], max_dpi = 16000 } },
+    { name = "Basilisk X HyperSpeed レシーバー", products = [0x0083], with = { receiver = true, transactions = [0xFF, 0xFF], max_dpi = 16000 } },
+    { name = "DeathAdder V2", products = [0x0084], with = { transactions = [0x3F, 0x3F], no_levels = true, max_dpi = 20000 } },
+    { name = "DeathAdder Elite", products = [0x005C], with = { transactions = [0x3F, 0x3F], no_levels = true, max_dpi = 16000 } },
+    { name = "Basilisk", products = [0x0064], with = { transactions = [0x3F, 0x3F], no_levels = true, max_dpi = 16000 } },
+    { name = "Naga Hex V2", products = [0x0050], with = { transactions = [0x3F, 0x3F], no_levels = true, max_dpi = 16000 } },
+    { name = "Mamba Wireless（ケーブル）", products = [0x0073], with = { transactions = [0x3F, 0x3F], no_levels = true, max_dpi = 16000 } },
+    { name = "Mamba Wireless レシーバー", products = [0x0072], with = { receiver = true, transactions = [0x3F, 0x3F], no_levels = true, max_dpi = 16000 } },
+    { name = "Basilisk V2", products = [0x0085], with = { transactions = [0x1F, 0x1F], no_levels = true, max_dpi = 20000 } },
+    { name = "Naga Left-Handed", products = [0x008D], with = { transactions = [0x1F, 0x1F], no_levels = true, max_dpi = 20000 } },
+    { name = "DeathAdder Essential", products = [0x006E, 0x0071, 0x0098], with = { transactions = [0xFF, 0xFF], no_levels = true, max_dpi = 6400 } },
+    { name = "DeathAdder Chroma", products = [0x0043], with = { transactions = [0xFF, 0xFF], no_levels = true, max_dpi = 10000 } },
+    { name = "DeathAdder 3500", products = [0x0054], with = { transactions = [0xFF, 0xFF], no_levels = true, max_dpi = 3500 } },
+    { name = "Naga Trinity", products = [0x0067], with = { transactions = [0xFF, 0xFF], no_levels = true, max_dpi = 16000 } },
+    { name = "Naga Chroma", products = [0x0053], with = { transactions = [0xFF, 0xFF], no_levels = true, max_dpi = 16000 } },
+    { name = "Abyssus Essential", products = [0x006B], with = { transactions = [0xFF, 0xFF], no_levels = true, max_dpi = 7200 } },
+    { name = "Abyssus V2", products = [0x005B], with = { transactions = [0xFF, 0xFF], no_levels = true, max_dpi = 5000 } },
+    { name = "Diamondback Chroma", products = [0x004C], with = { transactions = [0xFF, 0xFF], no_levels = true, max_dpi = 16000 } },
+    { name = "Mamba（ケーブル）", products = [0x0044], with = { transactions = [0xFF, 0xFF], no_levels = true, max_dpi = 16000 } },
+    { name = "Mamba レシーバー", products = [0x0045], with = { receiver = true, transactions = [0xFF, 0xFF], no_levels = true, max_dpi = 16000 } },
+    { name = "Mamba TE", products = [0x0046], with = { transactions = [0xFF, 0xFF], no_levels = true, max_dpi = 16000 } },
+    { name = "Basilisk Ultimate（ケーブル）", products = [0x0086], with = { transactions = [0x1F, 0x1F], rate_transaction = 0xFF, no_levels = true, max_dpi = 20000 } },
+    { name = "Basilisk Ultimate レシーバー", products = [0x0088], with = { receiver = true, transactions = [0x1F, 0x1F], rate_transaction = 0xFF, no_levels = true, max_dpi = 20000 } },
+    { name = "Mamba Elite", products = [0x006C], with = { transactions = [0x1F, 0x1F], rate_transaction = 0xFF, no_levels = true, max_dpi = 16000 } },
+]
+
+[connection]
+protocol = "razer-mouse"
+trial = true
+feature_size = 90
+
+[[tabs]]
+name = "感度"
+
+[[tabs.cards]]
+title = "DPI（マウスの感度）"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "今のDPI（横）"
+help = "数字が大きいほど、少しの動きでカーソルが大きく動きます。変えると、縦も同じ値になります。"
+offset = 46
+optional = true
+range = { min = 100, steps = [{ until = 26000, step = 50 }] }
+same = 48
+
+[[tabs.cards.settings]]
+type = "value"
+label = "今のDPI（縦）"
+help = "縦の動きの感度です。"
+offset = 48
+optional = true
+
+[[tabs.cards.settings]]
+type = "dpi_levels"
+label = "段階ごとの感度"
+help = "DPIボタンを押すと切り替わります。"
+requires = 1
+count_offset = 1
+selected_offset = 0
+offset = 2
+levels = 5
+editable = true
+fixed_count = true
+range = { min = 100, steps = [{ until = 26000, step = 50 }] }
+
+[[tabs]]
+name = "パフォーマンス"
+
+[[tabs.cards]]
+title = "通信"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "ポーリングレート"
+help = "1秒間に、マウスの動きをPCへ送る回数です。"
+offset = 42
+unit = " Hz"
+options = [125, 500, 1000, 2000, 4000, 8000]

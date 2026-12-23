@@ -1,0 +1,76 @@
+# WLmouseのマウス
+#
+# 実機で確かめていないので、すべて「お試し」扱い。命令はプログラム側で決めている。
+# 参考にした公開資料（番号などの事実だけを使い、プログラムは写していない）：
+#   https://github.com/OpenMouse-Project/mouse-protocol
+
+maker = "WLmouse"
+kind = "mouse"
+vendor_id = 0x36A7
+
+models = [
+    { name = "BEAST X V2（ケーブル）", products = [0xA857], with = { max_rate = 8000 } },
+    { name = "BEAST X V2 レシーバー", products = [0xA856], with = { receiver = true, max_rate = 8000 } },
+    { name = "BEAST G（ケーブル）", products = [0xA861], with = { max_rate = 8000 } },
+    { name = "BEAST G レシーバー", products = [0xA860], with = { receiver = true, max_rate = 8000 } },
+    { name = "HUAN（ケーブル）", products = [0xA864], with = { max_rate = 8000 } },
+    { name = "HUAN レシーバー", products = [0xA863], with = { receiver = true, max_rate = 8000 } },
+    { name = "BEAST MIAO（ケーブル）", products = [0xA867], with = { max_rate = 8000 } },
+    { name = "BEAST MIAO レシーバー", products = [0xA866], with = { receiver = true, max_rate = 8000 } },
+    { name = "BEAST MINI PRO（ケーブル）", products = [0xA869], with = { max_rate = 8000 } },
+    { name = "BEAST MINI PRO レシーバー", products = [0xA868], with = { receiver = true, max_rate = 8000 } },
+    { name = "BEAST X PRO（ケーブル）", products = [0xA871], with = { max_rate = 8000 } },
+    { name = "BEAST X PRO レシーバー", products = [0xA870], with = { receiver = true, max_rate = 8000 } },
+    { name = "STRIDER（ケーブル）", products = [0xA873], with = { max_rate = 8000 } },
+    { name = "STRIDER レシーバー", products = [0xA872], with = { receiver = true, max_rate = 8000 } },
+    { name = "YING（ケーブル）", products = [0xA875], with = { max_rate = 8000 } },
+    { name = "YING レシーバー", products = [0xA874], with = { receiver = true, max_rate = 8000 } },
+    { name = "SWORD X（ケーブル）", products = [0xA879], with = { max_rate = 8000 } },
+    { name = "SWORD X レシーバー", products = [0xA878], with = { receiver = true, max_rate = 8000 } },
+    { name = "BEAST X MAX（ケーブル）", products = [0xA881], with = { max_rate = 8000 } },
+    { name = "BEAST X MAX レシーバー", products = [0xA880], with = { receiver = true, max_rate = 8000 } },
+    { name = "BEAST X（ケーブル）", products = [0xA884], with = { max_rate = 8000 } },
+    { name = "BEAST X レシーバー", products = [0xA883], with = { receiver = true, max_rate = 8000 } },
+    { name = "BEAST X MINI（ケーブル）", products = [0xA886], with = { max_rate = 8000 } },
+    { name = "BEAST X MINI レシーバー", products = [0xA885], with = { receiver = true, max_rate = 8000 } },
+    { name = "1Kレシーバー", products = [0xA882], with = { receiver = true } },
+]
+
+[connection]
+protocol = "wlmouse-aurora"
+trial = true
+usage_page = 0xFFFF
+usage = 0x0000
+
+[[tabs]]
+name = "感度"
+
+[[tabs.cards]]
+title = "DPI（マウスの感度）"
+
+[[tabs.cards.settings]]
+type = "dpi_levels"
+label = "段階ごとの感度"
+help = "DPIボタンを押すと切り替わります。"
+requires = 1
+count_offset = 1
+selected_offset = 0
+offset = 2
+levels = 6
+editable = true
+fixed_count = true
+range = { min = 50, steps = [{ until = 26000, step = 50 }] }
+
+[[tabs]]
+name = "パフォーマンス"
+
+[[tabs.cards]]
+title = "通信"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "ポーリングレート"
+help = "1秒間に、マウスの動きをPCへ送る回数です。"
+offset = 42
+unit = " Hz"
+options = [125, 250, 500, 1000, 2000, 4000, 8000]

@@ -1,0 +1,4 @@
+# ビルドの途中ファイルを、短いパスの場所（ユーザーフォルダの .cargo\build）に置く。
+# フォルダの場所が深いと、Windowsのパスの長さ制限でビルドに失敗するため。
+[build]
+build-dir = "{cargo-cache-home}/build/{workspace-path-hash}"

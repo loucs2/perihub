@@ -1,0 +1,54 @@
+# Gloriousの有線マウス
+#
+# 実機で確かめていないので、すべて「お試し」扱い。命令はプログラム側で決めている。
+# 参考にした公開資料（番号などの事実だけを使い、プログラムは写していない）：
+#   https://github.com/libratbag/libratbag
+#   https://github.com/OpenMouse-Project/mouse-protocol
+
+maker = "Glorious"
+kind = "mouse"
+vendor_id = 0x258A
+
+models = [
+    { name = "Model O / O-", products = [0x0036] },
+    { name = "Model D / D-", products = [0x0033] },
+    { name = "Model O Eternal", products = [0xA000], vendor_id = 0x3794 },
+]
+
+[connection]
+protocol = "glorious"
+trial = true
+feature_id = 5
+
+[[tabs]]
+name = "感度"
+
+[[tabs.cards]]
+title = "DPI（マウスの感度）"
+
+[[tabs.cards.settings]]
+type = "dpi_levels"
+label = "段階ごとの感度"
+help = "DPIボタンを押すと切り替わります。"
+requires = 1
+count_offset = 1
+selected_offset = 0
+offset = 2
+levels = 8
+editable = true
+fixed_count = true
+range = { min = 400, steps = [{ until = 12000, step = 100 }] }
+
+[[tabs]]
+name = "パフォーマンス"
+
+[[tabs.cards]]
+title = "通信"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "ポーリングレート"
+help = "1秒間に、マウスの動きをPCへ送る回数です。"
+offset = 42
+unit = " Hz"
+options = [125, 250, 500, 1000, 2000, 4000, 8000]

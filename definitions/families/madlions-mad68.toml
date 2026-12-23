@@ -1,0 +1,110 @@
+# MADLIONS MAD68 HE
+#
+# 実機で確かめていないので、すべて「お試し」扱い。命令はプログラム側で決めている。
+# 参考にした公開資料（番号などの事実だけを使い、プログラムは写していない）：
+#   https://github.com/OpenMouse-Project/keyboard-protocol
+
+maker = "MADLIONS"
+kind = "keyboard"
+vendor_id = 0x373B
+
+models = [
+    { name = "MAD68 HE", products = [0x105C], with = { max_rate = 8000 } },
+]
+
+[connection]
+protocol = "mad68"
+trial = true
+usage_page = 0xFF60
+usage = 0x0061
+
+[[tabs]]
+name = "設定"
+
+[[tabs.cards]]
+title = "通信"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "ポーリングレート"
+help = "1秒間に、押したキーをPCへ送る回数です。変えると、キーボードがつながり直すことがあります。"
+offset = 0
+unit = " Hz"
+options = [1000, 2000, 4000, 8000]
+
+[[tabs.cards]]
+title = "ライト"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "ライトが消えるまで"
+help = "使っていないと消えるまでの時間です。0分は「消さない」です。"
+offset = 2
+unit = " 分"
+
+[[tabs.cards]]
+title = "反応しない範囲（デッドゾーン）"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "上側"
+help = "キーから指を離した位置で、反応しない範囲です。"
+offset = 4
+divide = 1000
+unit = " mm"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "下側"
+help = "キーを底まで押した位置で、反応しない範囲です。"
+offset = 6
+divide = 1000
+unit = " mm"
+
+[[tabs]]
+name = "キーの反応"
+
+[[tabs.cards]]
+title = "反応の深さ"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "作動点（一番浅いキー）"
+help = "68個のキーを調べた中で、一番浅い値です。"
+offset = 8
+divide = 1000
+unit = " mm"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "作動点（一番深いキー）"
+help = "68個のキーを調べた中で、一番深い値です。"
+offset = 10
+divide = 1000
+unit = " mm"
+
+[[tabs.cards]]
+title = "ラピッドトリガー"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "オンのキーの数"
+help = "深さに関係なく、押した・離した動きですぐ反応する機能です。"
+offset = 12
+unit = "個"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "感度（一番小さいキー）"
+help = "小さいほど、少しの指の動きに反応します。 オンのキーがなければ0 mmです。"
+offset = 14
+divide = 1000
+unit = " mm"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "感度（一番大きいキー）"
+help = "オンのキーがなければ0 mmです。"
+offset = 16
+divide = 1000
+unit = " mm"

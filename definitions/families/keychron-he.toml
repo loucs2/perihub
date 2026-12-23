@@ -1,0 +1,207 @@
+# KeychronとLemokeyの磁気式（HE）キーボード
+#
+# 安全な書き方を確かめられないので、読み取り専用。命令はプログラム側で決めている。
+# 参考にした公開資料（番号などの事実だけを使い、プログラムは写していない）：
+#   https://launcher.keychron.com/
+#   https://github.com/OpenMouse-Project/keyboard-protocol
+
+maker = "Keychron"
+kind = "keyboard"
+vendor_id = 0x3434
+
+models = [
+    { name = "P1 HE DAYZ", products = [0x0402, 0x0403] },
+    { name = "J3 HE ANSI", products = [0x040C] },
+    { name = "J2 HE 8K ANSI", products = [0x0416] },
+    { name = "J8 HE 8K ANSI", products = [0x0417, 0x048A] },
+    { name = "J8 HE 8K ISO", products = [0x0418] },
+    { name = "J8 HE 8K JIS", products = [0x0419] },
+    { name = "J14 HE ANSI", products = [0x041B] },
+    { name = "J12 HE ANSI", products = [0x041C] },
+    { name = "J5 HE ANSI KNOB", products = [0x041E] },
+    { name = "J4 HE ANSI", products = [0x041F] },
+    { name = "J15 HE ANSI", products = [0x0429] },
+    { name = "V1 HE ANSI Knob", products = [0x042F] },
+    { name = "C3 Pro HE ANSI RGB", products = [0x043B] },
+    { name = "V6 HE ANSI KNOB", products = [0x0441] },
+    { name = "J5 TMR ANSI KNOB", products = [0x0445, 0x044B] },
+    { name = "J5 HE 8K ISO", products = [0x0446] },
+    { name = "J2 TMR", products = [0x0449] },
+    { name = "C100 HE 8K ANSI", products = [0x044A] },
+    { name = "T2 HE", products = [0x0450] },
+    { name = "J2 TMR ANSI KNOB", products = [0x0454] },
+    { name = "eX75 HE 8K ANSI", products = [0x045A] },
+    { name = "eX67 HE 8K ANSI", products = [0x045B] },
+    { name = "eX99 HE 8K ANSI", products = [0x045C, 0x045D] },
+    { name = "J3 TMR ANSI", products = [0x045E] },
+    { name = "J3 TMR ANSI Silent", products = [0x045F] },
+    { name = "C75 TMR 8K JIS", products = [0x0460] },
+    { name = "F4 HE 8K", products = [0x0464] },
+    { name = "Carbon 60 HE 8K", products = [0x0471] },
+    { name = "Carbon 68 HE 8K", products = [0x0472] },
+    { name = "F6 HE 8K", products = [0x0476] },
+    { name = "C65 HE 8K ANSI", products = [0x047B] },
+    { name = "C6 HE 8K ANSI", products = [0x047C] },
+    { name = "Q17 HE Knob", products = [0x047D] },
+    { name = "C75 HE ANSI WHITE", products = [0x047E] },
+    { name = "EX75 HE Lite ANSE Red", products = [0x0480, 0x0485] },
+    { name = "Carbon0 HE 8K", products = [0x0481] },
+    { name = "C75 HE 1K ANSI WHITE", products = [0x0484] },
+    { name = "Z2-60 HE 8K", products = [0x0486] },
+    { name = "K18 HE ANSI Knob", products = [0x048E] },
+    { name = "Q17 HE ANSI Knob", products = [0x048F] },
+    { name = "Carbon 75 HE 8K", products = [0x0490] },
+    { name = "J5 HE 8K", products = [0x0494] },
+    { name = "K20 HE 8K", products = [0x0497] },
+    { name = "C100 HE 8K ISO", products = [0x0498] },
+    { name = "Carbon 87 HE 8K ANSI", products = [0x049B] },
+    { name = "Carbon 108 HE 8K ANSI", products = [0x049C] },
+    { name = "J3 HE ANSI SILENT Knob", products = [0x04A1, 0x04A6] },
+    { name = "V1 8K", products = [0x04A2] },
+    { name = "J3 HE ANSI Knob", products = [0x04A5] },
+    { name = "L1 HE ISO", products = [0x0511], maker = "Lemokey" },
+    { name = "Q0 HE Knob", products = [0x0B00] },
+    { name = "Q0 HE V2 Knob", products = [0x0B01, 0x0B02] },
+    { name = "Q1 HE ANSI Knob", products = [0x0B10, 0x0B14, 0x0B15] },
+    { name = "Q1 HE ISO Knob", products = [0x0B11, 0x0B16] },
+    { name = "Q1 HE JIS Knob", products = [0x0B12] },
+    { name = "Q1 HE DAYZ", products = [0x0B13] },
+    { name = "Q2 HE ANSI Knob", products = [0x0B20] },
+    { name = "Q3 HE ANSI Knob", products = [0x0B30, 0x0B33] },
+    { name = "Q3 HE ISO Knob", products = [0x0B31] },
+    { name = "Q3 HE JIS Knob", products = [0x0B32] },
+    { name = "Q4 HE ANSI", products = [0x0B40] },
+    { name = "Q5 HE ANSI Knob", products = [0x0B50] },
+    { name = "Q5 HE ISO Knob", products = [0x0B51] },
+    { name = "Q5 HE JIS Knob", products = [0x0B52] },
+    { name = "Q5 HE V2 ANSI Knob", products = [0x0B53] },
+    { name = "Q6 HE ANSI Knob", products = [0x0B60] },
+    { name = "Q6 HE ISO Knob", products = [0x0B61, 0x0B65] },
+    { name = "Q6 HE JIS Knob", products = [0x0B62] },
+    { name = "Q6 HE Version 2 ANSI Knob", products = [0x0B63, 0x0B64] },
+    { name = "Q6 HE Version 3 ANSI Knob", products = [0x0B66] },
+    { name = "Q10 HE ANSI knob", products = [0x0BA0] },
+    { name = "Q11 HE ANSI Knob", products = [0x0BB0] },
+    { name = "Q12 HE ANSI Knob", products = [0x0BC0] },
+    { name = "Q12 HE ISO Knob", products = [0x0BC1] },
+    { name = "K2 HE ANSI RGB", products = [0x0E20] },
+    { name = "K2 HE ISO RGB", products = [0x0E21, 0x1234] },
+    { name = "K2 HE JIS RGB", products = [0x0E22] },
+    { name = "K2 HE BR RGB", products = [0x0E23] },
+    { name = "K2 HE ANSI", products = [0x0E24, 0x0E25, 0x0E27] },
+    { name = "K2 HE V2 ISO", products = [0x0E26] },
+    { name = "K2 HE V3 ISO", products = [0x0E2A] },
+    { name = "K3 HE ANSI", products = [0x0E30] },
+    { name = "K3 HE ISO", products = [0x0E31] },
+    { name = "K3 HE JIS RGB", products = [0x0E32, 0x0E35] },
+    { name = "K4 HE ANSI", products = [0x0E40, 0x0E43] },
+    { name = "K4 HE ISO", products = [0x0E41] },
+    { name = "K4 HE JIS", products = [0x0E42] },
+    { name = "K4 HE ABNT2", products = [0x0E44] },
+    { name = "K4 HE ISO V2", products = [0x0E45] },
+    { name = "K6 HE ANSI", products = [0x0E60] },
+    { name = "K6 HE ISO", products = [0x0E61] },
+    { name = "K8 HE", products = [0x0E80] },
+    { name = "K8 HE ISO", products = [0x0E81, 0x0E85, 0x0E86] },
+    { name = "K8 HE JIS", products = [0x0E82] },
+    { name = "K8 HE ANSI", products = [0x0E83, 0x0E84] },
+    { name = "K10 HE ANSI RGB", products = [0x0EA0, 0x0EA7, 0x0EA8] },
+    { name = "K10 HE ISO RGB", products = [0x0EA1, 0x0EA4, 0x0EA9] },
+    { name = "K10 HE JIS", products = [0x0EA2] },
+    { name = "K10 HE V2 ANSI RGB", products = [0x0EA3, 0x0EA6] },
+    { name = "K10 HE ABNT2", products = [0x0EA5] },
+    { name = "K12 HE ANSI RGB", products = [0x0EC0] },
+    { name = "Q18 HE 8K ANSI", products = [0x1001] },
+    { name = "Q20 HE 8K ANSI", products = [0x1004] },
+    { name = "Q19 HE 8K", products = [0x1005] },
+    { name = "Q1 HE 8K ANSI", products = [0x1010, 0x1016] },
+    { name = "Q1 HE 8K ISO", products = [0x1011] },
+    { name = "Q1 HE 8K JIS", products = [0x1012] },
+    { name = "Q1 HE 8K ABNT2", products = [0x1013] },
+    { name = "Q1 HE Marble 8K ANSI", products = [0x1014] },
+    { name = "Q1 SE 8K ANSI", products = [0x1015] },
+    { name = "Q2 HE 8K ANSI", products = [0x1020] },
+    { name = "Q2 HE 8K ANSI V2", products = [0x1023] },
+    { name = "Q3 HE 8K ANSI", products = [0x1030, 0x1033] },
+    { name = "Q3 HE 8K ISO", products = [0x1031] },
+    { name = "Q3 HE 8K JIS", products = [0x1032] },
+    { name = "Q5 HE 8K ANSI", products = [0x1050, 0x1053] },
+    { name = "Q6 HE 8K ANSI", products = [0x1060, 0x1064] },
+    { name = "Q6 HE 8K ISO", products = [0x1061] },
+    { name = "Q6 HE 8K JIS", products = [0x1062] },
+    { name = "Q6 HE 8K", products = [0x1063] },
+    { name = "Q16 HE 8K ANSI", products = [0x10F3] },
+    { name = "Q16 HE 8K ISO", products = [0x10F4] },
+    { name = "C0 HE 8K", products = [0x1500] },
+    { name = "C3 HE 8K JIS", products = [0x1532, 0x1535] },
+    { name = "C3 HE ANSI", products = [0x1533, 0x1536] },
+    { name = "C4 HE 8K ANSI", products = [0x1540, 0x1541] },
+    { name = "V1 HE 8K SE ANSI", products = [0x1710] },
+    { name = "V1 HE 8K", products = [0x1711] },
+    { name = "J2 HE ANSI RGB", products = [0x1728] },
+    { name = "Antec WH1 ANSI", products = [0x1729] },
+    { name = "K004 ISO Knob", products = [0x172C] },
+    { name = "Secret Gear \u00d7 Keychron KX100 Magnetic", products = [0x172D] },
+    { name = "V4 HE 8K", products = [0x1740] },
+    { name = "V12 HE 8K", products = [0x17C0] },
+    { name = "V15 HE 8K", products = [0x17F0] },
+    { name = "V6 ULTRA HE ANSI ENCODER", products = [0x1860] },
+]
+
+[connection]
+protocol = "keychron-he"
+usage_page = 0xFF60
+usage = 0x0061
+
+[[tabs]]
+name = "キーの反応"
+
+[[tabs.cards]]
+title = "反応の深さ"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "反応のしかた"
+help = "全体の設定です。キーごとに変えた設定は表示しません。"
+offset = 2
+names = [
+    { value = 0x0000, label = "全体の設定" },
+    { value = 0x0001, label = "決めた深さで反応" },
+    { value = 0x0002, label = "ラピッドトリガー" },
+]
+
+[[tabs.cards.settings]]
+type = "value"
+label = "作動点"
+help = "キーを、どこまで押したら反応するかです。"
+offset = 4
+divide = 1000
+unit = " mm"
+
+[[tabs.cards]]
+title = "ラピッドトリガー"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "押す感度"
+help = "小さいほど、少しの指の動きに反応します。"
+offset = 6
+divide = 1000
+unit = " mm"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "離す感度"
+help = "小さいほど、少しの指の動きに反応します。"
+offset = 8
+divide = 1000
+unit = " mm"
+
+[[tabs.cards]]
+title = "本体の情報"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "使用中のプロファイル"
+help = "このプロファイルの設定を表示しています。"
+offset = 0

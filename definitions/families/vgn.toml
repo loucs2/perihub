@@ -1,0 +1,53 @@
+# VGNのマウス
+#
+# 実機で確かめていないので、すべて「お試し」扱い。命令はプログラム側で決めている。
+# 参考にした公開資料（番号などの事実だけを使い、プログラムは写していない）：
+#   https://github.com/OpenMouse-Project/mouse-protocol
+
+maker = "VGN"
+kind = "mouse"
+vendor_id = 0x3554
+
+models = [
+    { name = "Dragonfly F2 Master+ レシーバー", products = [0xFB56], with = { receiver = true, max_rate = 8000 } },
+    { name = "Dragonfly F2 Master+（ケーブル）", products = [0xFB57], with = { max_rate = 8000 } },
+]
+
+[connection]
+protocol = "compx-vgn"
+trial = true
+usage_page = 0xFF02
+usage = 0x0002
+
+[[tabs]]
+name = "感度"
+
+[[tabs.cards]]
+title = "DPI（マウスの感度）"
+
+[[tabs.cards.settings]]
+type = "dpi_levels"
+label = "段階ごとの感度"
+help = "DPIボタンを押すと切り替わります。"
+requires = 1
+count_offset = 1
+selected_offset = 0
+offset = 2
+levels = 8
+editable = true
+fixed_count = true
+range = { min = 50, steps = [{ until = 26000, step = 50 }] }
+
+[[tabs]]
+name = "パフォーマンス"
+
+[[tabs.cards]]
+title = "通信"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "ポーリングレート"
+help = "1秒間に、マウスの動きをPCへ送る回数です。"
+offset = 42
+unit = " Hz"
+options = [125, 250, 500, 1000, 2000, 4000, 8000]

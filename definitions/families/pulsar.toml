@@ -1,0 +1,220 @@
+# Pulsarのマウス
+#
+# 実機で確かめていないので、すべて「お試し」扱い。命令はプログラム側で決めている。
+# 参考にした公開資料（番号などの事実だけを使い、プログラムは写していない）：
+#   https://bbb.pulsar.gg/
+#   https://github.com/OpenMouse-Project/mouse-protocol
+
+maker = "Pulsar"
+kind = "mouse"
+vendor_id = 0x3710
+
+models = [
+    { name = "CrazyLight 8Kドングル", products = [0x5406], with = { receiver = true, max_rate = 8000, dpi = "step10" } },
+    { name = "X2 / Xlite など（ケーブル）", products = [0xF507], vendor_id = 0x3554 },
+    { name = "X2 / Xlite など レシーバー", products = [0xF508, 0xF509], vendor_id = 0x3554, with = { receiver = true } },
+]
+
+[connection]
+protocol = "compx-pulsar"
+trial = true
+usage_page = 0xFF02
+usage = 0x0002
+
+[[tabs]]
+name = "感度"
+
+[[tabs.cards]]
+title = "DPI（マウスの感度）"
+
+[[tabs.cards.settings]]
+type = "dpi_levels"
+label = "段階ごとの感度"
+help = "DPIボタンを押すと切り替わります。"
+requires = 1
+count_offset = 1
+selected_offset = 0
+offset = 2
+levels = 8
+editable = true
+fixed_count = true
+range = { min = 50, steps = [{ until = 26000, step = 50 }] }
+
+[[tabs]]
+name = "パフォーマンス"
+
+[[tabs.cards]]
+title = "通信"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "ポーリングレート"
+help = "1秒間に、マウスの動きをPCへ送る回数です。"
+offset = 42
+unit = " Hz"
+options = [125, 250, 500, 1000, 2000, 4000, 8000]
+
+[[tabs.cards]]
+title = "本体の情報"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "マウスの種類"
+help = "機器が答えた種類です。CLはCrazyLightの略です。"
+offset = 44
+optional = true
+names = [
+    { value = 0x5701, label = "X2 CL Mini" },
+    { value = 0x5702, label = "X2 CL Mini" },
+    { value = 0x5703, label = "X2 CL Mini" },
+    { value = 0x5704, label = "X2 CL Mini" },
+    { value = 0x5705, label = "X2 CL Mini" },
+    { value = 0x5706, label = "X2 CL Mini" },
+    { value = 0x5707, label = "TenZ Signature Edition" },
+    { value = 0x5708, label = "TenZ" },
+    { value = 0x5709, label = "X2 CL Mini" },
+    { value = 0x570A, label = "X2 CL Mini" },
+    { value = 0x570B, label = "X VSPO! Aizawa Ema" },
+    { value = 0x570C, label = "X2 CL Mini T1 Edition" },
+    { value = 0x570D, label = "X2 CL Mini T1 Edition" },
+    { value = 0x570E, label = "X2 CL Mini PRX Edition" },
+    { value = 0x570F, label = "X2 CL Mini Boardzy Edition" },
+    { value = 0x5710, label = "X2 CL Mini Randomfrankp Edition" },
+    { value = 0x5711, label = "Xlite CL Mini" },
+    { value = 0x5712, label = "Xlite CL Mini" },
+    { value = 0x5713, label = "X3 CL Mini" },
+    { value = 0x5714, label = "X3 CL Mini" },
+    { value = 0x5715, label = "X3 LHD CL Mini" },
+    { value = 0x5716, label = "X3 LHD CL Mini" },
+    { value = 0x5717, label = "X2H CL Mini" },
+    { value = 0x5718, label = "X2H CL Mini" },
+    { value = 0x5719, label = "X2N CL Mini" },
+    { value = 0x571A, label = "X2N CL Mini" },
+    { value = 0x571B, label = "X2 CL Medium" },
+    { value = 0x571C, label = "X2 Mini Pulsar By You XS-1" },
+    { value = 0x571D, label = "X2H CL Medium" },
+    { value = 0x571E, label = "X2H Medium Pulsar By You XS-1" },
+    { value = 0x571F, label = "X2A Medium Pulsar By You XS-1" },
+    { value = 0x5720, label = "X2A Mini Pulsar By You XS-1" },
+    { value = 0x5721, label = "Xlite Mini Pulsar By You XS-1" },
+    { value = 0x5722, label = "Xlite CL Medium" },
+    { value = 0x5723, label = "Xlite Large Pulsar By You XS-1" },
+    { value = 0x5724, label = "Lab. X2F" },
+    { value = 0x5725, label = "TenZ Signature RED" },
+    { value = 0x5726, label = "JV-X Pro Series" },
+    { value = 0x5727, label = "Susanto-X Pro Series" },
+    { value = 0x5728, label = "TenZ Signature Edition" },
+    { value = 0x5729, label = "X2 CL 5th Anniversary Edition" },
+    { value = 0x572A, label = "X2 CL WildScape Desert Edition" },
+    { value = 0x572B, label = "X2 CL Mini Forest" },
+    { value = 0x572C, label = "X2 CL Mini WildScape Ocean Edition" },
+    { value = 0x572D, label = "X VSPO! Asumi Sena" },
+    { value = 0x572E, label = "X VSPO! Hanabusa Lisa" },
+    { value = 0x572F, label = "X VSPO! Ichinose Uruha" },
+    { value = 0x5730, label = "X VSPO! Kaga Sumire" },
+    { value = 0x5731, label = "X VSPO! Kisaragi Ren" },
+    { value = 0x5732, label = "X VSPO! Kogara Toto" },
+    { value = 0x5733, label = "X VSPO! Komori Met" },
+    { value = 0x5734, label = "X VSPO! Kurumi Noah" },
+    { value = 0x5735, label = "X VSPO! Kaga Nazuna" },
+    { value = 0x5736, label = "X VSPO! Nekota Tsuna" },
+    { value = 0x5737, label = "X VSPO! Kaminari Qpi" },
+    { value = 0x5738, label = "X VSPO! Sendo Yuuhi" },
+    { value = 0x5739, label = "X VSPO! Shinomiya Runa" },
+    { value = 0x573A, label = "X VSPO! Shiranami Ramune" },
+    { value = 0x573B, label = "X VSPO! Tachibana Hinano" },
+    { value = 0x573C, label = "X VSPO! Tosaki Mimi" },
+    { value = 0x573D, label = "X VSPO! Tsumugi Kokage" },
+    { value = 0x573E, label = "X VSPO! Yakumo Beni" },
+    { value = 0x573F, label = "X VSPO! Yano Kuromu" },
+    { value = 0x5740, label = "X VSPO! Yumeno Akari" },
+    { value = 0x5741, label = "X VSPO! Amayui Moka" },
+    { value = 0x5742, label = "X VSPO! Choya Hanabi" },
+    { value = 0x5743, label = "Lab. X2F 5th Anniversary Edition" },
+    { value = 0x5744, label = "ZywOo The Chosen Mouse Gen.2" },
+    { value = 0x5745, label = "ZywOo The Chosen Mouse Gen.2" },
+    { value = 0x5746, label = "X2 CL Medium" },
+    { value = 0x5747, label = "Xlite CL Medium" },
+    { value = 0x5748, label = "X3 CL Medium" },
+    { value = 0x5749, label = "X3 CL Medium" },
+    { value = 0x574A, label = "X3 LHD CL Medium" },
+    { value = 0x574B, label = "X3 LHD CL Medium" },
+    { value = 0x574C, label = "X2H CL Medium" },
+    { value = 0x574D, label = "X2N CL Medium" },
+    { value = 0x574E, label = "X2N CL Medium" },
+    { value = 0x574F, label = "X2 CL Medium The Finals Edition" },
+    { value = 0x5750, label = "X2 CL Medium THE GRAND MAJOR 2025 Edition" },
+    { value = 0x5751, label = "X2 CL Medium Bruce Lee 85th Edition" },
+    { value = 0x5752, label = "X2 CL Mini Bruce Lee 85th Edition" },
+    { value = 0x5753, label = "X2 CL Medium PRX Pacific Gold Edition" },
+    { value = 0x5754, label = "X2 CL Medium Pokemon Pikachu Edition" },
+    { value = 0x5755, label = "X2 CL Mini Pokemon Pikachu Edition" },
+    { value = 0x5756, label = "X2 CL Mini Pokemon Mew-Two FF Edition" },
+    { value = 0x5757, label = "X2 CL Medium BlueArchive Hoshino Edition" },
+    { value = 0x5758, label = "X2 CL Medium BlueArchive Shiroko Edition" },
+    { value = 0x5759, label = "X2 CL Medium BlueArchive Nonomi Edition" },
+    { value = 0x575A, label = "X2 CL Medium BlueArchive Hoshino FF Edition" },
+    { value = 0x575B, label = "eS FS-1 Medium" },
+    { value = 0x575C, label = "BUZZ-X Pro Series - MOON GRAY" },
+    { value = 0x575D, label = "STA-X Pro Series - STEALTH BLACK" },
+    { value = 0x575E, label = "CARPE-X Pro Series - CARP ORANGE" },
+    { value = 0x575F, label = "X2 CL Mini Pokemon Mew-Two FF Edition" },
+    { value = 0x5760, label = "X2 CL Mini PRX Pacific Gold Edition" },
+    { value = 0x5761, label = "X2H CL Mini BadSeedTech Edition" },
+    { value = 0x5762, label = "X2H CL Medium BadSeedTech Edition" },
+    { value = 0x5763, label = "Jinggg-X Pro Series" },
+    { value = 0x5764, label = "ZywOo The Chosen Mouse Gen.2" },
+    { value = 0x5765, label = "Feinmann F01 Noctua Edition" },
+    { value = 0x5766, label = "X3 CL Desert" },
+    { value = 0x5767, label = "X3 CL Medium Desert" },
+    { value = 0x5768, label = "X3 LHD CL Medium Desert" },
+    { value = 0x5769, label = "X2N CL Mini Ocean" },
+    { value = 0x576A, label = "X2N CL Medium Ocean" },
+    { value = 0x576B, label = "TenZ 2.0 Mini Misty Blue" },
+    { value = 0x576D, label = "X2 CL Medium Forest" },
+    { value = 0x576E, label = "TenZ Signature Edition 2.0 Mini" },
+    { value = 0x5770, label = "Susanto-X 2.0 Large Black" },
+    { value = 0x5774, label = "Xlite CL Rock" },
+    { value = 0x5775, label = "X2H CL Volcano" },
+    { value = 0x5776, label = "Xlite CL Medium Rock" },
+    { value = 0x5777, label = "X2H CL Medium Volcano" },
+    { value = 0x5778, label = "Susanto-X 2.0 Large Phantom Jungle" },
+    { value = 0x577A, label = "TenZ Signature Edition 2.0 Medium" },
+    { value = 0x577B, label = "TenZ 2.0 Medium Misty Blue" },
+    { value = 0x577C, label = "Susanto-X 2.0 Medium Phantom Jungle" },
+    { value = 0x577D, label = "Susanto-X 2.0 Medium Black" },
+    { value = 0x577E, label = "X2F CL Black" },
+    { value = 0x577F, label = "eS FS-1 GT Silver" },
+    { value = 0x5780, label = "eS FS-1 Tournament Red" },
+    { value = 0x5781, label = "eS FS-1 Tournament Blue" },
+    { value = 0x5782, label = "X2 CL Mini Shibuki" },
+    { value = 0x5783, label = "X2 CL Mini Yuni" },
+    { value = 0x5784, label = "X2 CL Mini Mashiro" },
+    { value = 0x5785, label = "ZywOo The Chosen Mouse Gen.3 Mini" },
+    { value = 0x5786, label = "ZywOo The Chosen Mouse Gen.3 Mini" },
+    { value = 0x5787, label = "ZywOo The Chosen Mouse Gen.3 Medium" },
+    { value = 0x5788, label = "ZywOo The Chosen Mouse Gen.3 Medium" },
+    { value = 0x5792, label = "X2 CL 2 Mini 2026 PRX Edition" },
+    { value = 0x5793, label = "X2 CL 2 Medium 2026 PRX Edition" },
+    { value = 0x0601, label = "Xlite Wireless" },
+    { value = 0x0602, label = "Xlite Mini" },
+    { value = 0x0603, label = "X2 Mini" },
+    { value = 0x0604, label = "X2" },
+    { value = 0x0605, label = "X2 Mini Bruce Lee" },
+    { value = 0x0606, label = "X2 Bruce Lee" },
+    { value = 0x0607, label = "Xlite V3" },
+    { value = 0x0608, label = "X2A" },
+    { value = 0x0609, label = "X2A Mini" },
+    { value = 0x060A, label = "X2V2" },
+    { value = 0x060B, label = "X2V2 Mini" },
+    { value = 0x060C, label = "X2H" },
+    { value = 0x060D, label = "X2H Mini" },
+    { value = 0x060E, label = "Xlite V3 Mini" },
+    { value = 0x060F, label = "Xlite V3 Large" },
+    { value = 0x0610, label = "Xlite V3 Custom Optical" },
+    { value = 0x0611, label = "Xlite V3 Custom Mech" },
+    { value = 0x0612, label = "X2 Custom Optical" },
+    { value = 0x0613, label = "X2 Custom Mech" },
+    { value = 0x0614, label = "X2 Custom Optical" },
+    { value = 0x0615, label = "X2 Custom Mech" },
+]

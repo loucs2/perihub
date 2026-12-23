@@ -1,0 +1,94 @@
+# G-Wolvesのマウス（64バイト方式）
+#
+# 実機で確かめていないので、すべて「お試し」扱い。命令はプログラム側で決めている。
+# 参考にした公開資料（番号などの事実だけを使い、プログラムは写していない）：
+#   https://github.com/OpenMouse-Project/mouse-protocol
+
+maker = "G-Wolves"
+kind = "mouse"
+vendor_id = 0x33E4
+
+models = [
+    { name = "VUK（ケーブル）", products = [0x3908] },
+    { name = "VUK レシーバー", products = [0x3917], with = { receiver = true, max_rate = 8000 } },
+    { name = "HTS Ultra（ケーブル）", products = [0x5308] },
+    { name = "HTS Ultra レシーバー", products = [0x5317], with = { receiver = true, max_rate = 8000 } },
+    { name = "HTR（ケーブル）", products = [0x7704] },
+    { name = "HTR レシーバー", products = [0x7713], with = { receiver = true, max_rate = 8000 } },
+    { name = "HTR Pro（ケーブル）", products = [0x7708] },
+    { name = "HTR Pro レシーバー", products = [0x7717], with = { receiver = true, max_rate = 8000 } },
+    { name = "Fenrir（ケーブル）", products = [0x3508] },
+    { name = "Fenrir レシーバー", products = [0x3517], with = { receiver = true, max_rate = 8000 } },
+    { name = "Fenrir Max（ケーブル）", products = [0x3708] },
+    { name = "Fenrir Max レシーバー", products = [0x3717], with = { receiver = true, max_rate = 8000 } },
+    { name = "HTX Mini（ケーブル）", products = [0x2708] },
+    { name = "HTX Mini レシーバー", products = [0x2717], with = { receiver = true, max_rate = 8000 } },
+    { name = "HT-S2（ケーブル）", products = [0x7904] },
+    { name = "HT-S2 レシーバー", products = [0x7913], with = { receiver = true, max_rate = 8000 } },
+    { name = "HT-S2 Pro（ケーブル）", products = [0x7908] },
+    { name = "HT-S2 Pro レシーバー", products = [0x7917], with = { receiver = true, max_rate = 8000 } },
+    { name = "HTS Plus（ケーブル）", products = [0x5408] },
+    { name = "HTS Plus レシーバー", products = [0x5417], with = { receiver = true, max_rate = 8000 } },
+    { name = "HTS Plus レシーバー", products = [0x5407], with = { receiver = true, max_rate = 4000 } },
+    { name = "HTX（ケーブル）", products = [0x5708] },
+    { name = "HTX レシーバー", products = [0x5717], with = { receiver = true, max_rate = 8000 } },
+    { name = "HTX レシーバー", products = [0x5707], with = { receiver = true, max_rate = 4000 } },
+    { name = "HSK Pro（ケーブル）", products = [0x5808] },
+    { name = "HSK Pro レシーバー", products = [0x5817], with = { receiver = true, max_rate = 8000 } },
+    { name = "HSK Pro レシーバー", products = [0x5807], with = { receiver = true, max_rate = 4000 } },
+    { name = "HSK Plus（ケーブル）", products = [0x5908] },
+    { name = "HSK Plus レシーバー", products = [0x5917], with = { receiver = true, max_rate = 8000 } },
+    { name = "HSK Plus レシーバー", products = [0x5907], with = { receiver = true, max_rate = 4000 } },
+    { name = "HSK Lite（ケーブル）", products = [0x7204] },
+    { name = "HSK Lite レシーバー", products = [0x7203], with = { receiver = true } },
+    { name = "HSK Pro ACE（ケーブル）", products = [0x5804] },
+    { name = "HSK Pro ACE レシーバー", products = [0x5803], with = { receiver = true } },
+    { name = "HTS Plus ACE（ケーブル）", products = [0x5404] },
+    { name = "HTS Plus ACE レシーバー", products = [0x5403], with = { receiver = true } },
+    { name = "HTX ACE（ケーブル）", products = [0x5704] },
+    { name = "HTX ACE レシーバー", products = [0x5703], with = { receiver = true } },
+    { name = "HSK Plus ACE（ケーブル）", products = [0x5904] },
+    { name = "HSK Plus ACE レシーバー", products = [0x5903], with = { receiver = true } },
+    { name = "HT-S ACE（ケーブル）", products = [0x001A] },
+    { name = "HT-S ACE レシーバー", products = [0x00AA], with = { receiver = true } },
+]
+
+[connection]
+protocol = "gwolves-xvi"
+trial = true
+usage_page = 0xFFFF
+usage = 0x0000
+
+[[tabs]]
+name = "感度"
+
+[[tabs.cards]]
+title = "DPI（マウスの感度）"
+
+[[tabs.cards.settings]]
+type = "dpi_levels"
+label = "段階ごとの感度"
+help = "DPIボタンを押すと切り替わります。"
+requires = 1
+count_offset = 1
+selected_offset = 0
+offset = 2
+levels = 7
+editable = true
+fixed_count = true
+fixed_selected = true
+range = { min = 50, steps = [{ until = 26000, step = 50 }] }
+
+[[tabs]]
+name = "パフォーマンス"
+
+[[tabs.cards]]
+title = "通信"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "ポーリングレート"
+help = "1秒間に、マウスの動きをPCへ送る回数です。"
+offset = 42
+unit = " Hz"
+options = [125, 250, 500, 1000, 2000, 4000, 8000]

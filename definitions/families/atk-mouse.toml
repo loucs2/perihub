@@ -1,0 +1,297 @@
+# ATKとVXEのマウス
+#
+# 実機で確かめていないので、すべて「お試し」扱い。命令はプログラム側で決めている。
+# 参考にした公開資料（番号などの事実だけを使い、プログラムは写していない）：
+#   https://github.com/OpenMouse-Project/mouse-protocol
+
+maker = "ATK"
+kind = "mouse"
+vendor_id = 0x373B
+
+models = [
+    { name = "A9 Air（ケーブル）", products = [0x120A], with = { dpi = "step10" } },
+    { name = "A9 Air +（ケーブル）", products = [0x127F], with = { dpi = "step1" } },
+    { name = "A9 Air +（ケーブル）", products = [0x1293], with = { dpi = "step1" } },
+    { name = "A9 MAG（ケーブル）", products = [0x1340], with = { dpi = "step1" } },
+    { name = "A9 Mini（ケーブル）", products = [0x1256], with = { dpi = "step10" } },
+    { name = "A9 Mini（ケーブル）", products = [0x125A], with = { dpi = "step10" } },
+    { name = "A9 Mini +（ケーブル）", products = [0x1269], with = { dpi = "step1" } },
+    { name = "A9 Mini +（ケーブル）", products = [0x128E], with = { dpi = "step1" } },
+    { name = "A9 Mini SPRIGATITO Edition（ケーブル）", products = [0x133B], with = { dpi = "step1" } },
+    { name = "A9 NB ULTRA（ケーブル）", products = [0x11F3], with = { dpi = "step10" } },
+    { name = "A9 NB ULTRA +（ケーブル）", products = [0x12AB], with = { dpi = "step1" } },
+    { name = "A9 Plus NK（ケーブル）", products = [0x1115] },
+    { name = "A9 Pro Max（ケーブル）", products = [0x1117] },
+    { name = "A9 Ultimate（ケーブル）", products = [0x11B6], with = { dpi = "step10", read_only = true } },
+    { name = "A9 Ultimate +（ケーブル）", products = [0x127E], with = { dpi = "step1" } },
+    { name = "A9 Ultimate +（ケーブル）", products = [0x1292], with = { dpi = "step1" } },
+    { name = "A9 Ultimate Silent（ケーブル）", products = [0x12B3], with = { dpi = "step1" } },
+    { name = "A9 Ultra（ケーブル）", products = [0x1119], with = { dpi = "step10" } },
+    { name = "A9 Ultra Max 2.0（ケーブル）", products = [0x11DD] },
+    { name = "A9 Ultra Max 2.0（ケーブル）", products = [0x126F], with = { dpi = "step10" } },
+    { name = "A9 Ultra Max 2.0 Tri-Mode（ケーブル）", products = [0x11F2] },
+    { name = "A9 Ultra Max 2.0 Tri-Mode（ケーブル）", products = [0x1270], with = { dpi = "step10" } },
+    { name = "A9 Wireless Charging（ケーブル）", products = [0x12C6], with = { dpi = "step1" } },
+    { name = "DRAGONFLY F1 V2 PRO MAX（ケーブル）", products = [0x11AB] },
+    { name = "DRAGONFLY F1 V2 Plus NK（ケーブル）", products = [0x114A] },
+    { name = "Duckbill EXTREME（ケーブル）", products = [0x1230], with = { dpi = "step10" } },
+    { name = "Duckbill Ultra（ケーブル）", products = [0x11A6], with = { dpi = "step10" } },
+    { name = "F1 EXTREME（ケーブル）", products = [0x1045], with = { dpi = "step10" } },
+    { name = "F1 EXTREME 2.0（ケーブル）", products = [0x11E3], with = { dpi = "step10" } },
+    { name = "F1 LEVIATAN（ケーブル）", products = [0x105B], with = { dpi = "step10" } },
+    { name = "F1 LEVIATAN 2.0（ケーブル）", products = [0x11F0], with = { dpi = "step10" } },
+    { name = "F1 PRO（ケーブル）", products = [0x1014] },
+    { name = "F1 PRO MAX（ケーブル）", products = [0x1015] },
+    { name = "F1 Ultimate（ケーブル）", products = [0x102E], with = { dpi = "step10" } },
+    { name = "F1 Ultimate 2.0（ケーブル）", products = [0x11E4], with = { dpi = "step10" } },
+    { name = "F1 Ultimate 2.0 +（ケーブル）", products = [0x129C], with = { dpi = "step1" } },
+    { name = "F1 Ultra（ケーブル）", products = [0x103C], with = { dpi = "step10" } },
+    { name = "F1 Ultra Max 2.0（ケーブル）", products = [0x11ED] },
+    { name = "F1 Ultra Max 2.0（ケーブル）", products = [0x126E], with = { dpi = "step10" } },
+    { name = "F1 V3 EXTREME +（ケーブル）", products = [0x129B], with = { dpi = "step1" } },
+    { name = "F1 V3 LEVIATAN +（ケーブル）", products = [0x129D], with = { dpi = "step1" } },
+    { name = "F1 V3 PIKACHU Edition（ケーブル）", products = [0x132A], with = { dpi = "step1" } },
+    { name = "F1 V3 ULTIMATE（ケーブル）", products = [0x12FA], with = { dpi = "step10" } },
+    { name = "F1 V3 ULTIMATE +（ケーブル）", products = [0x12A7], with = { dpi = "step1" } },
+    { name = "F1 V3 ULTIMATE +（ケーブル）", products = [0x12A8], with = { dpi = "step1" } },
+    { name = "F1 V3 ULTIMATE +（ケーブル）", products = [0x12A9], with = { dpi = "step1" } },
+    { name = "FIERCE X（ケーブル）", products = [0x1030], with = { dpi = "step10" } },
+    { name = "Flow 7（ケーブル）", products = [0x12D7], with = { dpi = "step10" } },
+    { name = "Ghost EXTREME（ケーブル）", products = [0x120D], with = { dpi = "step10" } },
+    { name = "Ghost EXTREME +（ケーブル）", products = [0x128A], with = { dpi = "step1" } },
+    { name = "Ghost Ultimate（ケーブル）", products = [0x120E], with = { dpi = "step10" } },
+    { name = "Ghost Ultimate +（ケーブル）", products = [0x128B], with = { dpi = "step1" } },
+    { name = "MAD R（ケーブル）", products = [0x103F] },
+    { name = "MAD R（ケーブル）", products = [0x132B], with = { dpi = "step10" } },
+    { name = "MAD R +（ケーブル）", products = [0x104B] },
+    { name = "MAD R MAJOR（ケーブル）", products = [0x103E] },
+    { name = "MAD R MAJOR+（ケーブル）", products = [0x104C] },
+    { name = "PHANTOM ULTIMATE（ケーブル）", products = [0x1296], with = { dpi = "step1" } },
+    { name = "R1（ケーブル）", products = [0xF58F], maker = "VXE", vendor_id = 0x3554, with = { read_only = true } },
+    { name = "R1（ケーブル）", products = [0x1271], maker = "VXE", with = { dpi = "step10" } },
+    { name = "R1 PRO（ケーブル）", products = [0x1272], maker = "VXE", with = { dpi = "step10" } },
+    { name = "R1 PRO MAX / R1 PRO（ケーブル）", products = [0xF58C], maker = "VXE", vendor_id = 0x3554, with = { writable_models = [0x021B], models = [{ dpi = "step50", numbers = [0x0207, 0x0208, 0x020B, 0x020C, 0x021B, 0x021C, 0x0222] }] } },
+    { name = "R1 PRO MAX（ケーブル）", products = [0x1273], maker = "VXE", with = { dpi = "step10" } },
+    { name = "R1 Ultra（ケーブル）", products = [0x11D2], maker = "VXE" },
+    { name = "R1 Ultra（ケーブル）", products = [0x11F9], maker = "VXE" },
+    { name = "R1SE+（ケーブル）", products = [0x1358], maker = "VXE" },
+    { name = "R1SE+ Silent（ケーブル）", products = [0x1359], maker = "VXE" },
+    { name = "U2 MINI（ケーブル）", products = [0x1086] },
+    { name = "U2 Mini 2.0（ケーブル）", products = [0x11F6], with = { dpi = "step10" } },
+    { name = "U2 Mini 2.0 +（ケーブル）", products = [0x128D], with = { dpi = "step1" } },
+    { name = "U2 Plus NK（ケーブル）", products = [0x110D] },
+    { name = "U2 Plus NK（ケーブル）", products = [0x126C], with = { dpi = "step10" } },
+    { name = "U2 Pro Max（ケーブル）", products = [0x1158] },
+    { name = "U2 Pro Max（ケーブル）", products = [0x126D], with = { dpi = "step10" } },
+    { name = "U2 Ultimate（ケーブル）", products = [0x1087], with = { dpi = "step10" } },
+    { name = "U2 Ultimate 2.0（ケーブル）", products = [0x11F5], with = { dpi = "step10" } },
+    { name = "U2 Ultimate 2.0 +（ケーブル）", products = [0x128C], with = { dpi = "step1" } },
+    { name = "U2 Ultra（ケーブル）", products = [0x10AC] },
+    { name = "U2 Ultra Max 2.0（ケーブル）", products = [0x11F7] },
+    { name = "X EXTREME（ケーブル）", products = [0x1266], with = { dpi = "step10" } },
+    { name = "X1 Air +（ケーブル）", products = [0x127C], with = { dpi = "step1" } },
+    { name = "X1 Air +（ケーブル）", products = [0x12A2], with = { dpi = "step1" } },
+    { name = "X1 EXTREME（ケーブル）", products = [0x10E9], with = { dpi = "step10" } },
+    { name = "X1 EXTREME 2.0（ケーブル）", products = [0x11E5], with = { dpi = "step10" } },
+    { name = "X1 EXTREME 2.0 +（ケーブル）", products = [0x1285], with = { dpi = "step1" } },
+    { name = "X1 EXTREME GT（ケーブル）", products = [0x120B], with = { dpi = "step10" } },
+    { name = "X1 Lite（ケーブル）", products = [0x113E] },
+    { name = "X1 MAG（ケーブル）", products = [0x1341], with = { dpi = "step1" } },
+    { name = "X1 PRO（ケーブル）", products = [0x1016] },
+    { name = "X1 PRO MAX（ケーブル）", products = [0x1017] },
+    { name = "X1 S NK（ケーブル）", products = [0x1106] },
+    { name = "X1 S NK（ケーブル）", products = [0x131A], with = { dpi = "step10" } },
+    { name = "X1 Ultimate（ケーブル）", products = [0x103D], with = { dpi = "step10" } },
+    { name = "X1 Ultimate 2.0（ケーブル）", products = [0x11E7], with = { dpi = "step10" } },
+    { name = "X1 Ultimate 2.0 +（ケーブル）", products = [0x1286], with = { dpi = "step1" } },
+    { name = "X1 Ultimate 2.0 Silent（ケーブル）", products = [0x12B4], with = { dpi = "step1" } },
+    { name = "X1 Ultra（ケーブル）", products = [0x102F], with = { dpi = "step10" } },
+    { name = "X1 Ultra Max 2.0（ケーブル）", products = [0x11EC] },
+    { name = "X1 Ultra Max 2.0（ケーブル）", products = [0x1274], with = { dpi = "step10" } },
+    { name = "X1 Ultra Max 2.0（ケーブル）", products = [0x12FF] },
+    { name = "Y9 PRO MAX（ケーブル）", products = [0x10FD] },
+    { name = "Y9 Plus NK（ケーブル）", products = [0x115B] },
+    { name = "Y9 Ultimate（ケーブル）", products = [0x11CF], with = { dpi = "step10" } },
+    { name = "Y9 Ultimate +（ケーブル）", products = [0x12AF], with = { dpi = "step1" } },
+    { name = "Z1 PRO（ケーブル）", products = [0x1018] },
+    { name = "Z1 PRO MAX（ケーブル）", products = [0x1019] },
+    { name = "Z1 Ultimate 2.0（ケーブル）", products = [0x1201], with = { dpi = "step10" } },
+    { name = "Z1 Ultimate 2.0 +（ケーブル）", products = [0x12B0], with = { dpi = "step1" } },
+    { name = "Z1 Ultra（ケーブル）", products = [0x104A], with = { dpi = "step10" } },
+    { name = "ZERO（ケーブル）", products = [0x124E], with = { dpi = "step10" } },
+    { name = "ZERO EX（ケーブル）", products = [0x11CC], with = { dpi = "step10" } },
+    { name = "ZERO EX +（ケーブル）", products = [0x1289], with = { dpi = "step1" } },
+    { name = "8Kレシーバー", products = [0x11D9], with = { receiver = true, max_rate = 8000, models = [{ dpi = "step1", numbers = [0x011F, 0x0127, 0x0128, 0x012A, 0x012D, 0x012E, 0x012F, 0x0130, 0x0131, 0x0132, 0x0133, 0x0134, 0x0135, 0x0136, 0x0137, 0x013A, 0x013B, 0x013C, 0x013D, 0x013E, 0x013F, 0x0140, 0x0142, 0x0143, 0x0147, 0x014B, 0x014C, 0x0150, 0x0154, 0x0156, 0x0158, 0x015A, 0x015B, 0x015C, 0x0281, 0x0286, 0x0287] }, { dpi = "step10", numbers = [0x0102, 0x0103, 0x0104, 0x0105, 0x0107, 0x0108, 0x0109, 0x010A, 0x010D, 0x0110, 0x0111, 0x0113, 0x0115, 0x0116, 0x0117, 0x0118, 0x0119, 0x011A, 0x011B, 0x011C, 0x011E, 0x0120, 0x0121, 0x0125, 0x0126, 0x0155, 0x022A, 0x022B, 0x022C, 0x022D, 0x022E, 0x0232, 0x0235, 0x0238, 0x0241, 0x0246, 0x0257, 0x0273, 0x027C, 0x027D, 0x027E, 0x027F, 0x0280, 0x0283, 0x0284, 0x0285] }, { dpi = "step50", numbers = [0x0106, 0x010B, 0x010C, 0x010F, 0x0112, 0x0114, 0x0157, 0x0224, 0x0225, 0x0226, 0x0227, 0x0228, 0x0229, 0x022F, 0x0231, 0x0236, 0x0237, 0x0240, 0x0242, 0x024C, 0x024E, 0x0253, 0x0255, 0x0259, 0x025D, 0x0260, 0x0264, 0x026C, 0x026E, 0x0272, 0x0288, 0x0289] }] } },
+    { name = "MAD 8Kレシーバー", products = [0x1040], with = { receiver = true, max_rate = 8000, models = [{ dpi = "step1", numbers = [0x011F, 0x0127, 0x0128, 0x012A, 0x012D, 0x012E, 0x012F, 0x0130, 0x0131, 0x0132, 0x0133, 0x0134, 0x0135, 0x0136, 0x0137, 0x013A, 0x013B, 0x013C, 0x013D, 0x013E, 0x013F, 0x0140, 0x0142, 0x0143, 0x0147, 0x014B, 0x014C, 0x0150, 0x0154, 0x0156, 0x0158, 0x015A, 0x015B, 0x015C, 0x0281, 0x0286, 0x0287] }, { dpi = "step10", numbers = [0x0102, 0x0103, 0x0104, 0x0105, 0x0107, 0x0108, 0x0109, 0x010A, 0x010D, 0x0110, 0x0111, 0x0113, 0x0115, 0x0116, 0x0117, 0x0118, 0x0119, 0x011A, 0x011B, 0x011C, 0x011E, 0x0120, 0x0121, 0x0125, 0x0126, 0x0155, 0x022A, 0x022B, 0x022C, 0x022D, 0x022E, 0x0232, 0x0235, 0x0238, 0x0241, 0x0246, 0x0257, 0x0273, 0x027C, 0x027D, 0x027E, 0x027F, 0x0280, 0x0283, 0x0284, 0x0285] }, { dpi = "step50", numbers = [0x0106, 0x010B, 0x010C, 0x010F, 0x0112, 0x0114, 0x0157, 0x0224, 0x0225, 0x0226, 0x0227, 0x0228, 0x0229, 0x022F, 0x0231, 0x0236, 0x0237, 0x0240, 0x0242, 0x024C, 0x024E, 0x0253, 0x0255, 0x0259, 0x025D, 0x0260, 0x0264, 0x026C, 0x026E, 0x0272, 0x0288, 0x0289] }] } },
+    { name = "1Kレシーバー", products = [0x101A], with = { receiver = true, max_rate = 1000, models = [{ dpi = "step1", numbers = [0x011F, 0x0127, 0x0128, 0x012A, 0x012D, 0x012E, 0x012F, 0x0130, 0x0131, 0x0132, 0x0133, 0x0134, 0x0135, 0x0136, 0x0137, 0x013A, 0x013B, 0x013C, 0x013D, 0x013E, 0x013F, 0x0140, 0x0142, 0x0143, 0x0147, 0x014B, 0x014C, 0x0150, 0x0154, 0x0156, 0x0158, 0x015A, 0x015B, 0x015C, 0x0281, 0x0286, 0x0287] }, { dpi = "step10", numbers = [0x0102, 0x0103, 0x0104, 0x0105, 0x0107, 0x0108, 0x0109, 0x010A, 0x010D, 0x0110, 0x0111, 0x0113, 0x0115, 0x0116, 0x0117, 0x0118, 0x0119, 0x011A, 0x011B, 0x011C, 0x011E, 0x0120, 0x0121, 0x0125, 0x0126, 0x0155, 0x022A, 0x022B, 0x022C, 0x022D, 0x022E, 0x0232, 0x0235, 0x0238, 0x0241, 0x0246, 0x0257, 0x0273, 0x027C, 0x027D, 0x027E, 0x027F, 0x0280, 0x0283, 0x0284, 0x0285] }, { dpi = "step50", numbers = [0x0106, 0x010B, 0x010C, 0x010F, 0x0112, 0x0114, 0x0157, 0x0224, 0x0225, 0x0226, 0x0227, 0x0228, 0x0229, 0x022F, 0x0231, 0x0236, 0x0237, 0x0240, 0x0242, 0x024C, 0x024E, 0x0253, 0x0255, 0x0259, 0x025D, 0x0260, 0x0264, 0x026C, 0x026E, 0x0272, 0x0288, 0x0289] }] } },
+    { name = "R1 / R1 Pro 1Kレシーバー", products = [0xF58A], maker = "VXE", vendor_id = 0x3554, with = { receiver = true, max_rate = 1000, whole_rows = true, writable_models = [0x021B, 0x0208], models = [{ dpi = "step50", numbers = [0x0207, 0x0208, 0x020B, 0x020C, 0x021B, 0x021C, 0x0222] }] } },
+    { name = "R1 / R1 Pro 1Kレシーバー", products = [0xF58E], maker = "VXE", vendor_id = 0x3554, with = { receiver = true, max_rate = 1000, whole_rows = true, models = [{ dpi = "step50", numbers = [0x0207, 0x0208, 0x020B, 0x020C, 0x021B, 0x021C, 0x0222] }] } },
+]
+
+[connection]
+protocol = "compx-atk"
+trial = true
+usage_page = 0xFF02
+usage = 0x0002
+
+[[tabs]]
+name = "感度"
+
+[[tabs.cards]]
+title = "DPI（マウスの感度）"
+
+[[tabs.cards.settings]]
+type = "dpi_levels"
+label = "段階ごとの感度"
+help = "DPIボタンを押すと切り替わります。"
+requires = 1
+count_offset = 1
+selected_offset = 0
+offset = 2
+levels = 8
+editable = true
+fixed_count = true
+range = { min = 100, steps = [{ until = 26000, step = 50 }] }
+
+[[tabs]]
+name = "パフォーマンス"
+
+[[tabs.cards]]
+title = "通信"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "ポーリングレート"
+help = "1秒間に、マウスの動きをPCへ送る回数です。"
+offset = 42
+unit = " Hz"
+options = [125, 250, 500, 1000, 2000, 4000, 8000]
+
+[[tabs.cards]]
+title = "本体の情報"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "マウスの種類"
+help = "受信機と組になっているマウスです。"
+offset = 44
+optional = true
+names = [
+    { value = 0x0102, label = "Duckbill Ultra" },
+    { value = 0x0103, label = "A9 Ultimate" },
+    { value = 0x0104, label = "ZERO EX" },
+    { value = 0x0105, label = "Y9 Ultimate" },
+    { value = 0x0106, label = "A9 Ultra Max 2.0" },
+    { value = 0x0107, label = "F1 EXTREME 2.0" },
+    { value = 0x0108, label = "F1 Ultimate 2.0" },
+    { value = 0x0109, label = "X1 EXTREME 2.0" },
+    { value = 0x010A, label = "X1 Ultimate 2.0" },
+    { value = 0x010B, label = "X1 Ultra Max 2.0" },
+    { value = 0x010C, label = "F1 Ultra Max 2.0" },
+    { value = 0x010D, label = "F1 LEVIATAN 2.0" },
+    { value = 0x010F, label = "A9 Ultra Max 2.0 Tri-Mode" },
+    { value = 0x0110, label = "U2 Ultimate 2.0" },
+    { value = 0x0111, label = "U2 Mini 2.0" },
+    { value = 0x0112, label = "U2 Ultra Max 2.0" },
+    { value = 0x0113, label = "Z1 Ultimate 2.0" },
+    { value = 0x0114, label = "VXE R1 Ultra" },
+    { value = 0x0115, label = "A9 Air" },
+    { value = 0x0116, label = "X1 EXTREME GT" },
+    { value = 0x0117, label = "Ghost EXTREME" },
+    { value = 0x0118, label = "Ghost Ultimate" },
+    { value = 0x0119, label = "Duckbill EXTREME" },
+    { value = 0x011A, label = "ZERO" },
+    { value = 0x011B, label = "A9 Mini" },
+    { value = 0x011C, label = "A9 Mini" },
+    { value = 0x011E, label = "X EXTREME" },
+    { value = 0x011F, label = "A9 Mini +" },
+    { value = 0x0120, label = "X1 Ultra Max 2.0" },
+    { value = 0x0121, label = "F1 Ultra Max 2.0" },
+    { value = 0x0125, label = "A9 Ultra Max 2.0 Tri-Mode" },
+    { value = 0x0126, label = "A9 Ultra Max 2.0" },
+    { value = 0x0127, label = "A9 Ultimate +" },
+    { value = 0x0128, label = "A9 Air +" },
+    { value = 0x012A, label = "X1 Air +" },
+    { value = 0x012D, label = "X1 EXTREME 2.0 +" },
+    { value = 0x012E, label = "X1 Ultimate 2.0 +" },
+    { value = 0x012F, label = "ZERO EX +" },
+    { value = 0x0130, label = "Ghost EXTREME +" },
+    { value = 0x0131, label = "Ghost Ultimate +" },
+    { value = 0x0132, label = "U2 Ultimate 2.0 +" },
+    { value = 0x0133, label = "U2 Mini 2.0 +" },
+    { value = 0x0134, label = "A9 Mini +" },
+    { value = 0x0135, label = "A9 Ultimate +" },
+    { value = 0x0136, label = "A9 Air +" },
+    { value = 0x0137, label = "PHANTOM ULTIMATE" },
+    { value = 0x013A, label = "F1 V3 EXTREME +" },
+    { value = 0x013B, label = "F1 Ultimate 2.0 +" },
+    { value = 0x013C, label = "F1 V3 LEVIATAN +" },
+    { value = 0x013D, label = "X1 Air +" },
+    { value = 0x013E, label = "F1 V3 ULTIMATE +" },
+    { value = 0x013F, label = "F1 V3 ULTIMATE +" },
+    { value = 0x0140, label = "F1 V3 ULTIMATE +" },
+    { value = 0x0142, label = "Y9 Ultimate +" },
+    { value = 0x0143, label = "Z1 Ultimate 2.0 +" },
+    { value = 0x0147, label = "A9 Wireless Charging" },
+    { value = 0x014B, label = "A9 Ultimate Silent" },
+    { value = 0x014C, label = "X1 Ultimate 2.0 Silent" },
+    { value = 0x0155, label = "F1 V3 ULTIMATE" },
+    { value = 0x0157, label = "X1 Ultra Max 2.0" },
+    { value = 0x015A, label = "F1 V3 PIKACHU Edition" },
+    { value = 0x015B, label = "A9 Mini SPRIGATITO Edition" },
+    { value = 0x0207, label = "VXE R1 PRO" },
+    { value = 0x0208, label = "VXE R1 PRO" },
+    { value = 0x020B, label = "VXE R1" },
+    { value = 0x020C, label = "VXE R1" },
+    { value = 0x021B, label = "VXE R1 PRO MAX" },
+    { value = 0x021C, label = "VXE R1 PRO MAX" },
+    { value = 0x0222, label = "VXE R1 PRO MAX" },
+    { value = 0x0224, label = "F1 PRO" },
+    { value = 0x0225, label = "F1 PRO MAX" },
+    { value = 0x0226, label = "X1 PRO" },
+    { value = 0x0227, label = "X1 PRO MAX" },
+    { value = 0x0228, label = "Z1 PRO" },
+    { value = 0x0229, label = "Z1 PRO MAX" },
+    { value = 0x022A, label = "F1 Ultimate" },
+    { value = 0x022B, label = "X1 Ultra" },
+    { value = 0x022C, label = "FIERCE X" },
+    { value = 0x022D, label = "F1 Ultra" },
+    { value = 0x022E, label = "X1 Ultimate" },
+    { value = 0x022F, label = "MAD R MAJOR" },
+    { value = 0x0231, label = "MAD R" },
+    { value = 0x0232, label = "F1 EXTREME" },
+    { value = 0x0235, label = "Z1 Ultra" },
+    { value = 0x0236, label = "MAD R +" },
+    { value = 0x0237, label = "MAD R MAJOR+" },
+    { value = 0x0238, label = "F1 LEVIATAN" },
+    { value = 0x0240, label = "U2 MINI" },
+    { value = 0x0241, label = "U2 Ultimate" },
+    { value = 0x0242, label = "U2 Ultra" },
+    { value = 0x0246, label = "X1 EXTREME" },
+    { value = 0x024C, label = "X1 S NK" },
+    { value = 0x024E, label = "U2 Plus NK" },
+    { value = 0x0253, label = "A9 Plus NK" },
+    { value = 0x0255, label = "A9 Pro Max" },
+    { value = 0x0257, label = "A9 Ultra" },
+    { value = 0x0259, label = "X1 Lite" },
+    { value = 0x025D, label = "DRAGONFLY F1 V2 Plus NK" },
+    { value = 0x0260, label = "Y9 Plus NK" },
+    { value = 0x0264, label = "U2 Pro Max" },
+    { value = 0x026C, label = "Y9 PRO MAX" },
+    { value = 0x026E, label = "DRAGONFLY F1 V2 PRO MAX" },
+    { value = 0x0272, label = "VXE R1 Ultra" },
+    { value = 0x0273, label = "A9 NB ULTRA" },
+    { value = 0x027C, label = "U2 Plus NK" },
+    { value = 0x027D, label = "VXE R1 PRO" },
+    { value = 0x027E, label = "VXE R1 PRO MAX" },
+    { value = 0x027F, label = "VXE R1" },
+    { value = 0x0280, label = "U2 Pro Max" },
+    { value = 0x0281, label = "A9 NB ULTRA +" },
+    { value = 0x0283, label = "Flow 7" },
+    { value = 0x0284, label = "X1 S NK" },
+    { value = 0x0285, label = "MAD R" },
+    { value = 0x0286, label = "A9 MAG" },
+    { value = 0x0287, label = "X1 MAG" },
+    { value = 0x0288, label = "VXE R1SE+" },
+    { value = 0x0289, label = "VXE R1SE+ Silent" },
+]

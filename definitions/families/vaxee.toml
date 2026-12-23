@@ -1,0 +1,90 @@
+# VAXEE（ZYGENを含む）のマウス
+#
+# 実機で確かめていないので、すべて「お試し」扱い。命令はプログラム側で決めている。
+# 参考にした公開資料（番号などの事実だけを使い、プログラムは写していない）：
+#   https://github.com/OpenMouse-Project/mouse-protocol
+
+maker = "VAXEE"
+kind = "mouse"
+vendor_id = 0x3057
+
+models = [
+    { name = "レシーバー", products = [0x0005, 0x1001, 0x1002, 0x2001, 0x2002], with = { receiver = true } },
+    { name = "XE（ケーブル）", products = [0x1003] },
+    { name = "NP-01S（ケーブル）", products = [0x1004] },
+    { name = "AX（ケーブル）", products = [0x1005] },
+    { name = "NP-01（ケーブル）", products = [0x1006] },
+    { name = "XE-S（ケーブル）", products = [0x1007] },
+    { name = "XE-S-L（ケーブル）", products = [0x1008] },
+    { name = "Ninjutso Sora（共作）（ケーブル）", products = [0x1009] },
+    { name = "E1（ケーブル）", products = [0x1010] },
+    { name = "NP-01S V2（ケーブル）", products = [0x1011] },
+    { name = "XE V2（ケーブル）", products = [0x1012] },
+    { name = "NP-01S Ergo（ケーブル）", products = [0x1013] },
+    { name = "NP-01S V3（ケーブル）", products = [0x1014] },
+    { name = "NP-01 Ergo（ケーブル）", products = [0x1015] },
+]
+
+[connection]
+protocol = "vaxee"
+trial = true
+usage_page = 0xFF05
+usage = 0x0001
+
+[[tabs]]
+name = "感度"
+
+[[tabs.cards]]
+title = "DPI（マウスの感度）"
+
+[[tabs.cards.settings]]
+type = "dpi_levels"
+label = "段階ごとの感度"
+help = "DPIボタンを押すと切り替わります。"
+requires = 1
+count_offset = 1
+selected_offset = 0
+offset = 2
+levels = 4
+editable = true
+fixed_count = true
+range = { min = 100, steps = [{ until = 26000, step = 50 }] }
+
+[[tabs]]
+name = "パフォーマンス"
+
+[[tabs.cards]]
+title = "通信"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "ポーリングレート"
+help = "1秒間に、マウスの動きをPCへ送る回数です。"
+offset = 42
+unit = " Hz"
+options = [500, 1000]
+
+[[tabs.cards]]
+title = "本体の情報"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "マウスの種類"
+help = "機器が答えた種類です。"
+offset = 44
+optional = true
+names = [
+    { value = 0x1003, label = "XE" },
+    { value = 0x1004, label = "NP-01S" },
+    { value = 0x1005, label = "AX" },
+    { value = 0x1006, label = "NP-01" },
+    { value = 0x1007, label = "XE-S" },
+    { value = 0x1008, label = "XE-S-L" },
+    { value = 0x1009, label = "Ninjutso Sora（共作）" },
+    { value = 0x1010, label = "E1" },
+    { value = 0x1011, label = "NP-01S V2" },
+    { value = 0x1012, label = "XE V2" },
+    { value = 0x1013, label = "NP-01S Ergo" },
+    { value = 0x1014, label = "NP-01S V3" },
+    { value = 0x1015, label = "NP-01 Ergo" },
+]

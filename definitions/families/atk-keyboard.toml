@@ -1,0 +1,92 @@
+# ATKなどの磁気式キーボード。キーの場所の資料がないので、全体の設定だけを読む
+#
+# 実機で確かめていないので、すべて「お試し」扱い。命令はプログラム側で決めている。
+# 参考にした公開資料（番号などの事実だけを使い、プログラムは写していない）：
+#   https://github.com/OpenMouse-Project/keyboard-protocol
+
+maker = "ATK"
+kind = "keyboard"
+vendor_id = 0x373B
+
+models = [
+    { name = "RS7", products = [0x1044], with = { max_rate = 8000 } },
+    { name = "ATK68 V2 Pro", products = [0x1048], with = { max_rate = 8000 } },
+    { name = "EDGE 60HE ULTIMATE", products = [0x1082, 0x10AF, 0x10B0, 0x1114, 0x115F, 0x1160, 0x1161, 0x12EB], with = { max_rate = 8000 } },
+    { name = "EDGE75", products = [0x108E, 0x1090, 0x1206], with = { max_rate = 8000 } },
+    { name = "RS6 Ultra", products = [0x109C, 0x109D, 0x109E, 0x1162, 0x1163, 0x1164, 0x11B8, 0x11B9, 0x11D6, 0x11E8, 0x11E9, 0x11EA, 0x11EB], with = { max_rate = 8000 } },
+    { name = "ATK68 V3", products = [0x1112, 0x116B, 0x11E6], with = { max_rate = 8000 } },
+    { name = "A87 PRO", products = [0x111E, 0x111F, 0x1231], with = { max_rate = 8000 } },
+    { name = "EDGE 63HE ULTIMATE", products = [0x113B, 0x113C, 0x113D, 0x1168, 0x1169, 0x116A], with = { max_rate = 8000 } },
+    { name = "A98", products = [0x114D, 0x114E, 0x1151, 0x1152], with = { max_rate = 8000 } },
+    { name = "RS7 V2 Ultra", products = [0x1174, 0x1197, 0x1198, 0x11A8, 0x11AD, 0x11AE, 0x11AF, 0x11B0, 0x11BA, 0x11DA, 0x11DF, 0x1336], with = { max_rate = 8000 } },
+    { name = "ATK68 RX", products = [0x119A, 0x11C0, 0x11C1], with = { max_rate = 8000 } },
+    { name = "ATK60 RX", products = [0x11C5, 0x11C6, 0x11C7, 0x11FC], with = { max_rate = 8000 } },
+    { name = "RS6 Air", products = [0x11D0, 0x1209, 0x125B, 0x125C, 0x1294], with = { max_rate = 8000 } },
+    { name = "RS7 Turbo", products = [0x11E0, 0x11E1], with = { max_rate = 8000 } },
+    { name = "RS6 +", products = [0x120F, 0x1210, 0x12FE], with = { max_rate = 8000 } },
+    { name = "RS7 Air", products = [0x1220, 0x1221, 0x122B, 0x1257, 0x1258, 0x1295, 0x12C1, 0x1335, 0x1339], with = { max_rate = 8000 } },
+    { name = "RS8 Air", products = [0x122C, 0x12A0, 0x12A1, 0x12CA, 0x12CB], with = { max_rate = 8000 } },
+    { name = "RS8 TURBO", products = [0x122E, 0x122F], with = { max_rate = 8000 } },
+    { name = "A87 Ultra", products = [0x1241], with = { max_rate = 8000 } },
+    { name = "A87 Ultra 2.4G", products = [0x1242], with = { max_rate = 8000 } },
+    { name = "A98 Ultra", products = [0x1243], with = { max_rate = 8000 } },
+    { name = "A98 Ultra 2.4G", products = [0x1244], with = { max_rate = 8000 } },
+    { name = "V75X Ultra", products = [0x1247], with = { max_rate = 8000 } },
+    { name = "V75X Ultra 2.4G", products = [0x124B], with = { max_rate = 8000 } },
+    { name = "RS8 Neo", products = [0x1254], with = { max_rate = 8000 } },
+    { name = "RS8 Neo 2.4G", products = [0x1255], with = { max_rate = 8000 } },
+    { name = "RS6 Cube", products = [0x1259, 0x12F0], with = { max_rate = 8000 } },
+    { name = "VELOTA FUZZY 60 V2", products = [0x125D, 0x1267], with = { max_rate = 8000 } },
+    { name = "RS 63 Air", products = [0x126A, 0x126B], with = { max_rate = 8000 } },
+    { name = "VELOTA FUZZY 63", products = [0x12A6], with = { max_rate = 8000 } },
+    { name = "ATK Keyboard", products = [0x12AD, 0x12AE, 0x12C0, 0x12FC, 0x12FD], with = { max_rate = 8000 } },
+]
+
+[connection]
+protocol = "atk-keyboard"
+trial = true
+usage_page = 0xFF60
+usage = 0x0061
+
+[[tabs]]
+name = "設定"
+
+[[tabs.cards]]
+title = "通信"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "ポーリングレート"
+help = "1秒間に、押したキーをPCへ送る回数です。変えると、キーボードがつながり直すことがあります。"
+offset = 0
+unit = " Hz"
+options = [1000, 2000, 4000, 8000]
+
+[[tabs.cards]]
+title = "ライト"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "ライトが消えるまで"
+help = "使っていないと消えるまでの時間です。0分は「消さない」です。"
+offset = 2
+unit = " 分"
+
+[[tabs.cards]]
+title = "反応しない範囲（デッドゾーン）"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "上側"
+help = "キーから指を離した位置で、反応しない範囲です。"
+offset = 4
+divide = 1000
+unit = " mm"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "下側"
+help = "キーを底まで押した位置で、反応しない範囲です。"
+offset = 6
+divide = 1000
+unit = " mm"

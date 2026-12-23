@@ -1,0 +1,205 @@
+# Endgame Gear OP1 8k v2
+#
+# offset は、マウスから届く設定データの先頭から数えた位置（0から数える）。
+# 位置と値の意味は、公開ツール egctl の解析結果を参考にした。
+#   https://github.com/Creationsss/egctl
+# 通信口（FF01:0002）は、実機のレポート記述で確認済み。
+#
+# ボタンの表は egctl の情報（77から7個）と違い、実機（バージョン1.07）のデータでは
+# 71から8個分ある。1個分は「役割の種類1、役割の値5、クリック設定1」の順。
+#
+# 項目名、選べる値、今の値は、公式ソフト Configuration Tool V1.04 の画面と照合した。
+# 書き込みの手順、DPIの範囲と刻み、ガラスモードとの連動は、公式ソフトの処理を読んで確かめた。
+# 130は、Multiclick Filterの注意書きを確認したというチェックの記録。
+# 公式ソフトの Left-handed Mode は独立した値ではなく、左右ボタンの役割の入れ替え。
+
+name = "OP1 8k v2"
+maker = "Endgame Gear"
+kind = "mouse"
+vendor_id = 0x3367
+product_id = 0x1978
+
+[connection]
+protocol = "endgame-gear-op1"
+usage_page = 0xFF01
+usage = 0x0002
+writable_releases = [0x0107]
+
+# 公式ソフトの画面の「Firmware Version」と、機器のバージョン番号が同じことを確かめた
+[latest]
+url = "https://endgamegear.com/pages/op1-8k-v2-downloads"
+page = "https://endgamegear.com/pages/op1-8k-v2-downloads"
+format = { file_name = "Endgame_Gear_OP1_8k_v2_Firmware_Updater_" }
+
+[[tabs]]
+name = "感度"
+
+[[tabs.cards]]
+title = "DPI（マウスの感度）"
+
+[[tabs.cards.settings]]
+type = "dpi_levels"
+label = "段階ごとの感度"
+editable = true
+help = "数字が大きいほど、少しの動きでカーソルが大きく動きます。数字は、クリックして打ち込むか、左右にドラッグして変えられます（10〜30000）。"
+count_offset = 30
+selected_offset = 29 # 0から数えた番号
+offset = 51
+levels = 4
+range = { min = 10, steps = [
+    { until = 10000, step = 10 },
+    { until = 30000, step = 50 },
+] }
+
+[[tabs]]
+name = "パフォーマンス"
+
+[[tabs.cards]]
+title = "通信"
+
+[[tabs.cards.settings]]
+type = "choice"
+label = "ポーリングレート"
+editable = true
+help = "1秒間に、マウスの動きをPCへ送る回数です。"
+offset = 21
+options = [
+    { value = 8, label = "1000 Hz" },
+    { value = 4, label = "2000 Hz" },
+    { value = 2, label = "4000 Hz" },
+    { value = 1, label = "8000 Hz" },
+]
+locked_by = { offset = 127, reason = "ガラスモード中は、ポーリングレートを変更できません" }
+
+[[tabs.cards.settings]]
+type = "toggle"
+label = "Motion Sync"
+editable = true
+help = "センサーの読み取りを、PCへ送るタイミングに合わせます。"
+offset = 28
+
+[[tabs.cards]]
+title = "センサー"
+
+[[tabs.cards.settings]]
+type = "choice"
+label = "リフトオフ距離"
+editable = true
+help = "マウスを持ち上げたとき、反応が止まる高さです。"
+offset = 25
+options = [
+    { value = 0, label = "0.7 mm" },
+    { value = 1, label = "0.8 mm" },
+    { value = 2, label = "0.9 mm" },
+    { value = 3, label = "1.0 mm" },
+    { value = 4, label = "1.1 mm" },
+    { value = 5, label = "1.2 mm" },
+    { value = 6, label = "1.3 mm" },
+    { value = 7, label = "1.4 mm" },
+    { value = 8, label = "1.5 mm" },
+    { value = 9, label = "1.6 mm" },
+    { value = 10, label = "1.7 mm" },
+]
+# ガラスモード中は、2つの候補だけになる。切り替えたときの値は公式ソフトと同じ
+alternative = { offset = 127, options = [
+    { value = 1, label = "1.0 mm" },
+    { value = 2, label = "2.0 mm" },
+], enter = [1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2], leave = [3, 3, 10] }
+
+[[tabs.cards.settings]]
+type = "toggle"
+label = "アングルスナップ"
+editable = true
+help = "直線に近い動きを、まっすぐに補正します。"
+offset = 26
+
+[[tabs.cards.settings]]
+type = "toggle"
+label = "リップルコントロール"
+editable = true
+help = "カーソルの細かな揺れをなめらかにします。"
+offset = 27
+
+[[tabs.cards.settings]]
+type = "toggle"
+label = "ガラスモード"
+editable = true
+help = "ガラスなど、透明な面で使うためのモードです。切り替えると、リフトオフ距離も変わります。"
+offset = 127
+
+[[tabs.cards.settings]]
+type = "toggle"
+label = "センサー最大fps固定"
+editable = true
+help = "センサーを常に最大の速さで動かします。ファームウェアの版によっては使えません。"
+offset = 129
+
+[[tabs.cards.settings]]
+type = "number"
+label = "センサーの角度"
+editable = true
+help = "センサーの向きの調整です。0が標準です（-127〜127）。"
+offset = 128
+min = -127
+max = 127
+
+[[tabs.cards]]
+title = "LED"
+
+[[tabs.cards.settings]]
+type = "toggle"
+label = "持ち上げたらLEDを消す"
+editable = true
+help = "マウスを持ち上げたときに、LEDを消します。"
+offset = 24
+inverted = true
+
+[[tabs]]
+name = "ボタン"
+
+[[tabs.cards]]
+title = "ボタンの割り当て"
+
+[[tabs.cards.settings]]
+type = "toggle"
+label = "クリック設定の注意を確認した"
+editable = true
+help = "フィルターは二重クリックを防ぐ機能です。数字を下げても、クリックの遅延は減りません。オンにすると、下のGXとフィルターを変えられます。オフにすると、すべて標準の8に戻ります。"
+offset = 130
+
+[[tabs.cards.settings]]
+type = "buttons"
+label = "役割とクリックの設定"
+editable = true
+help = "GXは、左右ボタンのスイッチの読み取り方式です。フィルターは、二重クリックを防ぐ強さ（0〜25）です。"
+offset = 71
+click_lock = 130
+buttons = [
+    { name = "左ボタン", place = "left", click = true, gx = true },
+    { name = "右ボタン", place = "right", click = true, gx = true },
+    { name = "ホイールボタン", place = "wheel", click = true, role = true },
+    { name = "サイドボタン（前）", place = "side_front", click = true, role = true },
+    { name = "サイドボタン（後）", place = "side_back", click = true, role = true },
+    { name = "DPIボタン" },
+    { name = "ホイール上回転", role = true },
+    { name = "ホイール下回転", role = true },
+]
+
+[[tabs.cards]]
+title = "誤動作の防止"
+
+[[tabs.cards.settings]]
+type = "toggle"
+label = "Slamclickフィルター"
+editable = true
+help = "マウスを置いた衝撃による誤クリックを防ぎます。"
+offset = 22
+mask = 0x01
+
+[[tabs.cards.settings]]
+type = "toggle"
+label = "ジッターフィルター"
+editable = true
+help = "細かな揺れを抑えます。"
+offset = 22
+mask = 0x10

@@ -1,0 +1,318 @@
+# GameSir Nova 2 Lite（無線の受信機。コントローラーの電源が入っているとき）
+#
+# 公式ソフト GameSir Connect 1.14.5 では、このIDは「T4N2」の無線モード。
+# 公式ソフトに入っている部品（DLL）を借りて読み書きする。
+# 変えられるのは、公式ソフトのこの機種の画面にある項目だけ。
+# offset は、src/gamesir.rs で決めた並びの番号。
+
+name = "Nova 2 Lite"
+maker = "GameSir"
+kind = "gamepad"
+vendor_id = 0x3537
+product_id = 0x1098
+
+# 部品はこのアプリに入れず、利用者が入れた公式ソフトのものを使う
+[requires]
+name = "GameSir Connect"
+version = "1.14.5"
+url = "https://gamesir.com/pages/gamesir-connect-software"
+
+# 通信口は公式ソフトの部品が開くので、ここではつながっているかを調べるだけ
+[connection]
+protocol = "gamesir-t4n2"
+usage_page = 0xFF7A
+usage = 0x0001
+writable_releases = [0x0100]
+
+[[tabs]]
+name = "割り当て"
+
+[[tabs.cards]]
+title = "ボタンの割り当て"
+
+[[tabs.cards.settings]]
+type = "pad_buttons"
+label = "選んでいるボタン"
+editable = true
+help = ""
+offset = 37
+# 並びは pad-helper/src/keys.rs の BUTTONS と同じ
+buttons = [
+    { name = "A", part = "a" },
+    { name = "B", part = "b" },
+    { name = "X", part = "x" },
+    { name = "Y", part = "y" },
+    { name = "LB", part = "left_bumper" },
+    { name = "LT", part = "left_trigger" },
+    { name = "LSB", part = "left_stick" },
+    { name = "RB", part = "right_bumper" },
+    { name = "RT", part = "right_trigger" },
+    { name = "RSB", part = "right_stick" },
+    { name = "十字上", part = "up" },
+    { name = "十字下", part = "down" },
+    { name = "十字左", part = "left" },
+    { name = "十字右", part = "right" },
+    { name = "View", part = "view" },
+    { name = "Menu", part = "menu" },
+    { name = "撮影", part = "capture" },
+    { name = "L4", part = "l4" },
+    { name = "R4", part = "r4" },
+]
+
+[[tabs]]
+name = "トリガー"
+
+[[tabs.cards]]
+title = "左トリガー（LT）"
+part = "left_trigger"
+
+[[tabs.cards.settings]]
+type = "range"
+label = "左トリガーのデッドゾーン"
+editable = true
+help = "左のつまみまでは、押しても反応しません。右のつまみまで押すと、いっぱいまで押したことになります。"
+start = 5
+end = 6
+
+[[tabs.cards.settings]]
+type = "choice"
+label = "左トリガーのヘアトリガー"
+editable = true
+help = "アダプティブは、キーボードのラピッドトリガーと同じ仕組みです。少し戻すとオフ、少し押すとオンになります。"
+offset = 4
+options = [
+    { value = 0, label = "オフ" },
+    { value = 1, label = "アダプティブ" },
+]
+other = "公式ソフトのこの機種の画面にない値（{}）"
+
+[[tabs.cards]]
+title = "右トリガー（RT）"
+part = "right_trigger"
+
+[[tabs.cards.settings]]
+type = "range"
+label = "右トリガーのデッドゾーン"
+editable = true
+help = "左のつまみまでは、押しても反応しません。右のつまみまで押すと、いっぱいまで押したことになります。"
+start = 8
+end = 9
+
+[[tabs.cards.settings]]
+type = "choice"
+label = "右トリガーのヘアトリガー"
+editable = true
+help = "アダプティブは、キーボードのラピッドトリガーと同じ仕組みです。少し戻すとオフ、少し押すとオンになります。"
+offset = 7
+options = [
+    { value = 0, label = "オフ" },
+    { value = 1, label = "アダプティブ" },
+]
+other = "公式ソフトのこの機種の画面にない値（{}）"
+
+[[tabs]]
+name = "スティック"
+
+[[tabs.cards]]
+title = "左スティック"
+part = "left_stick"
+
+[[tabs.cards.settings]]
+type = "range"
+label = "左スティックのデッドゾーン"
+editable = true
+help = "左のつまみまでは、倒しても反応しません。5%より小さくすると、触っていないのに動くことがあります。"
+start = 11
+end = 12
+start_below = 17
+end_above = 19
+
+[[tabs.cards.settings]]
+type = "range"
+label = "左スティックのアンチデッドゾーン"
+editable = true
+help = "反応し始めたときの出力と、いっぱいまで倒したときの出力です。ゲーム側のデッドゾーンを打ち消したいときに、左のつまみを上げます。"
+start = 13
+end = 14
+start_below = 18
+end_above = 20
+
+[[tabs.cards.settings]]
+type = "choice"
+label = "左スティックのカーブ"
+editable = true
+help = "倒した量と出力の関係です。直線は、ほとんどのゲームに合う標準の設定です。"
+offset = 15
+options = [
+    { value = 0, label = "直線" },
+    { value = 1, label = "凹凸" },
+    { value = 2, label = "S字" },
+]
+other = "カスタム（公式ソフトで作ったもの）"
+
+[[tabs.cards.settings]]
+type = "number"
+label = "左スティックのカーブの強さ"
+editable = true
+slider = true
+help = "カーブの曲がり具合です。"
+offset = 16
+min = 0
+max = 100
+unit = "%"
+shown_when = { offset = 15, values = [1, 2] }
+
+[[tabs.cards.settings]]
+type = "choice"
+label = "左スティックの軌道"
+editable = true
+help = "サークルは外側がきれいな円になります。Rawは補正しない値です。"
+offset = 10
+options = [
+    { value = 0, label = "サークル" },
+    { value = 1, label = "Raw" },
+]
+
+[[tabs.cards]]
+title = "右スティック"
+part = "right_stick"
+
+[[tabs.cards.settings]]
+type = "range"
+label = "右スティックのデッドゾーン"
+editable = true
+help = "左のつまみまでは、倒しても反応しません。5%より小さくすると、触っていないのに動くことがあります。"
+start = 22
+end = 23
+start_below = 28
+end_above = 30
+
+[[tabs.cards.settings]]
+type = "range"
+label = "右スティックのアンチデッドゾーン"
+editable = true
+help = "反応し始めたときの出力と、いっぱいまで倒したときの出力です。ゲーム側のデッドゾーンを打ち消したいときに、左のつまみを上げます。"
+start = 24
+end = 25
+start_below = 29
+end_above = 31
+
+[[tabs.cards.settings]]
+type = "choice"
+label = "右スティックのカーブ"
+editable = true
+help = "倒した量と出力の関係です。直線は、ほとんどのゲームに合う標準の設定です。"
+offset = 26
+options = [
+    { value = 0, label = "直線" },
+    { value = 1, label = "凹凸" },
+    { value = 2, label = "S字" },
+]
+other = "カスタム（公式ソフトで作ったもの）"
+
+[[tabs.cards.settings]]
+type = "number"
+label = "右スティックのカーブの強さ"
+editable = true
+slider = true
+help = "カーブの曲がり具合です。"
+offset = 27
+min = 0
+max = 100
+unit = "%"
+shown_when = { offset = 26, values = [1, 2] }
+
+[[tabs.cards.settings]]
+type = "choice"
+label = "右スティックの軌道"
+editable = true
+help = "サークルは外側がきれいな円になります。Rawは補正しない値です。"
+offset = 21
+options = [
+    { value = 0, label = "サークル" },
+    { value = 1, label = "Raw" },
+]
+
+[[tabs]]
+name = "振動"
+
+[[tabs.cards]]
+title = "振動"
+part = "grips"
+
+[[tabs.cards.settings]]
+type = "choice"
+label = "左グリップの振動"
+editable = true
+help = ""
+offset = 2
+options = [
+    { value = 0, label = "オフ" },
+    { value = 25, label = "25%" },
+    { value = 50, label = "50%" },
+    { value = 75, label = "75%" },
+    { value = 100, label = "100%" },
+]
+other = "{}%"
+
+[[tabs.cards.settings]]
+type = "choice"
+label = "右グリップの振動"
+editable = true
+help = ""
+offset = 3
+options = [
+    { value = 0, label = "オフ" },
+    { value = 25, label = "25%" },
+    { value = 50, label = "50%" },
+    { value = 75, label = "75%" },
+    { value = 100, label = "100%" },
+]
+other = "{}%"
+
+[[tabs]]
+name = "ライト・電源"
+
+[[tabs.cards]]
+title = "ホームボタンのライト"
+part = "home"
+
+[[tabs.cards.settings]]
+type = "color"
+label = "ライトの色"
+editable = true
+help = "明るさを0%にすると消えます。保存すると、数字が少しずれることがあります（本家のソフトでも同じです）。"
+offset = 33
+
+[[tabs.cards]]
+title = "電源"
+
+[[tabs.cards.settings]]
+type = "choice"
+label = "電池の残量"
+help = ""
+offset = 0
+options = [{ value = 255, label = "充電中" }]
+other = "{}%"
+
+[[tabs.cards.settings]]
+type = "choice"
+label = "スリープまでの時間"
+editable = true
+help = "操作しないまま、この時間がたつとスリープします。"
+offset = 1
+options = [
+    { value = 0, label = "オフ" },
+    { value = 1, label = "1分" },
+    { value = 5, label = "5分" },
+    { value = 10, label = "10分" },
+    { value = 20, label = "20分" },
+]
+other = "公式ソフトで選べない値（{}分）"
+
+[[tabs.cards.settings]]
+type = "toggle"
+label = "自動でのオン・オフ"
+editable = true
+help = "充電台から持ち上げると電源が入り、台に戻すと切れます。充電台がつながっているときだけ働きます。"
+offset = 32

@@ -1,0 +1,20 @@
+[package]
+name = "perihub"
+version = "1.0.0"
+edition = "2024"
+description = "周辺機器一括管理ツール"
+
+[dependencies]
+# 画面表示用。必要な機能だけを選んでビルドを軽くしている
+eframe = { version = "0.38.1", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "glow", "system_fonts"] }
+# HID機器の情報取得用
+hidapi = { version = "2.6.7", default-features = false, features = ["windows-native"] }
+serde = { version = "1.0.230", features = ["derive"] }
+toml = "1.2.3"
+
+# 配布用は、使っていない部分を取り除いて小さくする
+[profile.release]
+codegen-units = 1
+lto = "fat"
+opt-level = "s"
+strip = true

@@ -1,0 +1,50 @@
+# SteelSeries Apex Pro TKL（2023）のケーブル版
+#
+# 安全な書き方を確かめられないので、読み取り専用。命令はプログラム側で決めている。
+# 参考にした公開資料（番号などの事実だけを使い、プログラムは写していない）：
+#   https://github.com/OpenMouse-Project/keyboard-protocol
+
+maker = "SteelSeries"
+kind = "keyboard"
+vendor_id = 0x1038
+
+models = [
+    { name = "Apex Pro TKL (2023)", products = [0x1628] },
+]
+
+[connection]
+protocol = "steelseries-apex"
+usage_page = 0xFFC0
+usage = 0x0001
+
+[[tabs]]
+name = "キーの反応"
+
+[[tabs.cards]]
+title = "反応の深さ"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "作動点（一番浅いキー）"
+help = "キーを、どこまで押したら反応するかです。"
+offset = 0
+divide = 1000
+unit = " mm"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "作動点（一番深いキー）"
+help = "1番目のプロファイルに保存されている値です。"
+offset = 2
+divide = 1000
+unit = " mm"
+
+[[tabs.cards]]
+title = "ラピッドトリガー"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "オンのキーの数"
+help = "深さに関係なく、押した・離した動きですぐ反応する機能です。"
+offset = 4
+unit = "個"

@@ -1,0 +1,47 @@
+# ロジクール G600。設定を読むときも、機器には何も送らない
+#
+# 安全な書き方を確かめられないので、読み取り専用。命令はプログラム側で決めている。
+# 参考にした公開資料（番号などの事実だけを使い、プログラムは写していない）：
+#   https://github.com/libratbag/libratbag
+
+maker = "ロジクール"
+kind = "mouse"
+vendor_id = 0x046D
+
+models = [
+    { name = "G600", products = [0xC24A] },
+]
+
+[connection]
+protocol = "logitech-g600"
+feature_id = 0xF0
+
+[[tabs]]
+name = "感度"
+
+[[tabs.cards]]
+title = "DPI（マウスの感度）"
+
+[[tabs.cards.settings]]
+type = "dpi_levels"
+label = "段階ごとの感度"
+help = "DPIボタンを押すと切り替わります。"
+requires = 1
+count_offset = 1
+selected_offset = 0
+offset = 2
+levels = 4
+range = { min = 50, steps = [{ until = 8200, step = 50 }] }
+
+[[tabs]]
+name = "パフォーマンス"
+
+[[tabs.cards]]
+title = "通信"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "ポーリングレート"
+help = "1秒間に、マウスの動きをPCへ送る回数です。"
+offset = 42
+unit = " Hz"

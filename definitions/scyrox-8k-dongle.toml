@@ -1,0 +1,250 @@
+# SCYROX 8K Dongle（V6、V8などの受信機）
+#
+# 命令と値の範囲は、公式ツール S-center で使われているものと同じ。
+#   https://www.scyrox.net/
+# offset は、src/scyrox.rs で決めた並びの番号。
+# 公式ツールでは、センサーが3955のマウスは50000 DPIまで選べるが、
+# ここでは両方のセンサーで使える範囲と刻みだけにしている。
+
+name = "V6 / V8 8Kレシーバー"
+maker = "SCYROX"
+kind = "mouse"
+vendor_id = 0x3554
+product_id = 0xF5F7
+# V6やV8がこの受信機とつながったときだけ、一覧に出す。
+wireless = true
+
+[connection]
+protocol = "scyrox-dongle"
+usage_page = 0xFF02
+usage = 0x0002
+# V6の実機で確かめたのはポーリングレートだけなので、書き込みは「お試し」扱い（確認後に writable_releases に入れる番号：0x0216）
+trial = true
+
+[[tabs]]
+name = "感度"
+
+[[tabs.cards]]
+title = "DPI（マウスの感度）"
+
+[[tabs.cards.settings]]
+type = "dpi_levels"
+label = "段階ごとの感度"
+editable = true
+help = "数字が大きいほど、少しの動きでカーソルが大きく動きます。数字は、クリックして打ち込むか、左右にドラッグして変えられます（50〜30000、50刻み）。"
+count_offset = 2
+selected_offset = 1
+offset = 3
+levels = 5
+range = { min = 50, steps = [{ until = 30000, step = 50 }] }
+
+[[tabs]]
+name = "パフォーマンス"
+
+[[tabs.cards]]
+title = "通信"
+
+[[tabs.cards.settings]]
+type = "choice"
+label = "ポーリングレート"
+editable = true
+help = "1秒間に、マウスの動きをPCへ送る回数です。"
+offset = 28
+options = [
+    { value = 0, label = "125 Hz" },
+    { value = 1, label = "250 Hz" },
+    { value = 2, label = "500 Hz" },
+    { value = 3, label = "1000 Hz" },
+    { value = 4, label = "2000 Hz" },
+    { value = 5, label = "4000 Hz" },
+    { value = 6, label = "8000 Hz" },
+]
+other = "公式ツールで選べない値（{}）"
+
+[[tabs.cards.settings]]
+type = "toggle"
+label = "Motion Sync"
+editable = true
+help = "センサーの読み取りを、PCへ送るタイミングに合わせます。"
+offset = 33
+
+[[tabs.cards.settings]]
+type = "toggle"
+label = "競技モード"
+editable = true
+help = "センサーを、いつも一番高い性能で動かします。電池の減りは早くなります。"
+offset = 30
+
+[[tabs.cards]]
+title = "センサー"
+
+[[tabs.cards.settings]]
+type = "choice"
+label = "リフトオフ距離"
+editable = true
+help = "マウスを持ち上げたとき、反応が止まる高さです。"
+offset = 29
+options = [
+    { value = 3, label = "0.7 mm" },
+    { value = 1, label = "1 mm" },
+    { value = 2, label = "2 mm" },
+]
+# センサーが3955のマウスでは、候補が変わる
+alternative = { offset = 43, options = [
+    { value = 1, label = "0.7 mm" },
+    { value = 2, label = "0.9 mm" },
+    { value = 3, label = "1.2 mm" },
+    { value = 4, label = "1.4 mm" },
+    { value = 5, label = "1.6 mm" },
+], enter = [], leave = [] }
+
+[[tabs.cards.settings]]
+type = "toggle"
+label = "アングルスナップ"
+editable = true
+help = "直線に近い動きを、まっすぐに補正します。"
+offset = 35
+
+[[tabs.cards.settings]]
+type = "toggle"
+label = "リップルコントロール"
+editable = true
+help = "カーソルの細かな揺れをなめらかにします。"
+requires = 37
+offset = 36
+
+[[tabs.cards.settings]]
+type = "number"
+label = "センサーの角度"
+editable = true
+help = "センサーの向きの調整です。0が標準です（-30〜30）。"
+requires = 38
+offset = 34
+min = -30
+max = 30
+unit = "°"
+
+[[tabs.cards]]
+title = "クリックと電源"
+
+[[tabs.cards.settings]]
+type = "number"
+label = "デバウンス時間"
+editable = true
+help = "二重クリックを防ぐ時間です。短いほど反応は速く、二重クリックは起きやすくなります（0〜30）。"
+offset = 31
+min = 0
+max = 30
+unit = " ms"
+
+[[tabs.cards.settings]]
+type = "choice"
+label = "スリープまでの時間"
+editable = true
+help = "動かさないまま、この時間がたつと電池の節約に入ります。"
+offset = 32
+options = [
+    { value = 1, label = "10秒" },
+    { value = 3, label = "30秒" },
+    { value = 6, label = "1分" },
+    { value = 12, label = "2分" },
+    { value = 18, label = "3分" },
+    { value = 30, label = "5分" },
+    { value = 60, label = "10分" },
+    { value = 180, label = "30分" },
+]
+other = "{}0秒"
+
+[[tabs]]
+name = "ボタン"
+
+[[tabs.cards]]
+title = "ボタンの割り当て"
+
+[[tabs.cards.settings]]
+type = "choice"
+label = "右ボタン"
+editable = true
+help = "左ボタンは、操作できなくなるのを防ぐため変えられません。"
+offset = 39
+options = [
+    { value = 0, label = "左クリック" },
+    { value = 1, label = "右クリック" },
+    { value = 2, label = "中クリック" },
+    { value = 3, label = "戻る" },
+    { value = 4, label = "進む" },
+    { value = 5, label = "DPI切り替え" },
+    { value = 6, label = "DPIを上げる" },
+    { value = 7, label = "DPIを下げる" },
+    { value = 8, label = "上スクロール" },
+    { value = 9, label = "下スクロール" },
+    { value = 10, label = "左スクロール" },
+    { value = 11, label = "右スクロール" },
+]
+other = "公式ツールで付けた、ほかの役割"
+
+[[tabs.cards.settings]]
+type = "choice"
+label = "ホイールボタン"
+editable = true
+help = ""
+offset = 40
+options = [
+    { value = 0, label = "左クリック" },
+    { value = 1, label = "右クリック" },
+    { value = 2, label = "中クリック" },
+    { value = 3, label = "戻る" },
+    { value = 4, label = "進む" },
+    { value = 5, label = "DPI切り替え" },
+    { value = 6, label = "DPIを上げる" },
+    { value = 7, label = "DPIを下げる" },
+    { value = 8, label = "上スクロール" },
+    { value = 9, label = "下スクロール" },
+    { value = 10, label = "左スクロール" },
+    { value = 11, label = "右スクロール" },
+]
+other = "公式ツールで付けた、ほかの役割"
+
+[[tabs.cards.settings]]
+type = "choice"
+label = "サイドボタン（後）"
+editable = true
+help = ""
+offset = 41
+options = [
+    { value = 0, label = "左クリック" },
+    { value = 1, label = "右クリック" },
+    { value = 2, label = "中クリック" },
+    { value = 3, label = "戻る" },
+    { value = 4, label = "進む" },
+    { value = 5, label = "DPI切り替え" },
+    { value = 6, label = "DPIを上げる" },
+    { value = 7, label = "DPIを下げる" },
+    { value = 8, label = "上スクロール" },
+    { value = 9, label = "下スクロール" },
+    { value = 10, label = "左スクロール" },
+    { value = 11, label = "右スクロール" },
+]
+other = "公式ツールで付けた、ほかの役割"
+
+[[tabs.cards.settings]]
+type = "choice"
+label = "サイドボタン（前）"
+editable = true
+help = ""
+offset = 42
+options = [
+    { value = 0, label = "左クリック" },
+    { value = 1, label = "右クリック" },
+    { value = 2, label = "中クリック" },
+    { value = 3, label = "戻る" },
+    { value = 4, label = "進む" },
+    { value = 5, label = "DPI切り替え" },
+    { value = 6, label = "DPIを上げる" },
+    { value = 7, label = "DPIを下げる" },
+    { value = 8, label = "上スクロール" },
+    { value = 9, label = "下スクロール" },
+    { value = 10, label = "左スクロール" },
+    { value = 11, label = "右スクロール" },
+]
+other = "公式ツールで付けた、ほかの役割"

@@ -1,0 +1,54 @@
+# Corsairのキーボード（ケーブルでつないだとき）。見られるのはレートと明るさだけ
+#
+# 安全な書き方を確かめられないので、読み取り専用。命令はプログラム側で決めている。
+# 参考にした公開資料（番号などの事実だけを使い、プログラムは写していない）：
+#   https://github.com/ckb-next/ckb-next
+
+maker = "Corsair"
+kind = "keyboard"
+vendor_id = 0x1B1C
+
+models = [
+    { name = "K100 RGB", products = [0x1B7C, 0x1B7D, 0x1BC5] },
+    { name = "K95 RGB PLATINUM XT", products = [0x1B89] },
+    { name = "K70 RGB PRO", products = [0x1BB3, 0x1BD4] },
+    { name = "K70 RGB TKL", products = [0x1B73, 0x1BB9] },
+    { name = "K70 CORE RGB", products = [0x2B0A, 0x1BFF, 0x1BFD] },
+    { name = "K65 RGB MINI", products = [0x1BAF] },
+    { name = "K60 RGB PRO", products = [0x1BA0, 0x1BAD, 0x1B8D] },
+    { name = "K60 PRO", products = [0x1B83] },
+    { name = "K60 PRO TKL", products = [0x1BC7] },
+    { name = "K57 RGB WIRELESS（ケーブル）", products = [0x1B6E] },
+    { name = "K55 RGB PRO", products = [0x1BA4] },
+    { name = "K55 RGB PRO XT", products = [0x1BA1] },
+]
+
+[connection]
+protocol = "corsair-keyboard"
+usage_page = 0xFF42
+usage = 0x0001
+
+[[tabs]]
+name = "設定"
+
+[[tabs.cards]]
+title = "通信"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "ポーリングレート"
+help = "1秒間に、押したキーをPCへ送る回数です。"
+offset = 0
+unit = " Hz"
+optional = true
+
+[[tabs.cards]]
+title = "ライト"
+
+[[tabs.cards.settings]]
+type = "value"
+label = "明るさ"
+help = "0%は消灯です。"
+offset = 2
+unit = "%"
+optional = true

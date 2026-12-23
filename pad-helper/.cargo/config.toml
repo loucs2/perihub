@@ -1,0 +1,4 @@
+# 公式ソフトの部品が32ビットなので、このプログラムも32ビットで作る。
+[build]
+target = "i686-pc-windows-msvc"
+build-dir = "{cargo-cache-home}/build/{workspace-path-hash}"

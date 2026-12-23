@@ -1,0 +1,107 @@
+# メーカーごとの、ファームウェア（機器の中のプログラム）の更新を案内する公式ページ。
+#
+# このアプリは更新をしない。ボタンを押すと、ブラウザで公式ページを開くだけ。
+# 2026-12-23に、公式サイトのページであることを確かめた。
+
+[[makers]]
+name = "Endgame Gear"
+url = "https://endgamegear.com/pages/downloads"
+
+[[makers]]
+name = "Pulsar"
+url = "https://www.pulsar.gg/pages/download"
+
+[[makers]]
+name = "SCYROX"
+url = "https://scyrox.com/pages/download"
+
+[[makers]]
+name = "GameSir"
+url = "https://gamesir.com/support/downloads"
+
+[[makers]]
+name = "FIIO"
+url = "https://www.fiio.com/supports"
+
+[[makers]]
+name = "Razer"
+url = "https://mysupport.razer.com/app/answers/detail/a_id/4166"
+
+[[makers]]
+name = "ロジクール"
+url = "https://gaming.logicool.co.jp/ja-jp/software/ghub"
+
+[[makers]]
+name = "ASUS"
+url = "https://rog.asus.com/jp/support/"
+
+[[makers]]
+name = "Corsair"
+url = "https://www.corsair.com/jp/ja/s/downloads"
+
+[[makers]]
+name = "HyperX"
+url = "https://hyperx.com/pages/ngenuity"
+
+[[makers]]
+name = "Glorious"
+url = "https://www.gloriousgaming.com/pages/software"
+
+[[makers]]
+name = "LAMZU"
+url = "https://lamzu.com/pages/download"
+
+[[makers]]
+name = "WLmouse"
+url = "https://www.wlmouse.com/pages/download"
+
+[[makers]]
+name = "G-Wolves"
+url = "https://shop.g-wolves.com/pages/download"
+
+[[makers]]
+name = "HITSCAN"
+url = "https://hitscan.com/pages/download"
+
+[[makers]]
+name = "ATK"
+url = "https://www.atk.store/ja/blogs/news/firmware-update-guide"
+
+[[makers]]
+name = "VGN"
+url = "https://vgnlab.com/pages/vgn-hub"
+
+[[makers]]
+name = "VAXEE"
+url = "https://eu.vaxee.co/feature.php?c=usermanual"
+caution = "1Kレシーバーで使っている場合、4K用に更新すると正常に動かなくなると、公式ページに書かれています。"
+
+[[makers]]
+name = "Wooting"
+url = "https://wooting.io/wootility"
+
+[[makers]]
+name = "SteelSeries"
+url = "https://steelseries.com/gg"
+
+[[makers]]
+name = "Keychron"
+url = "https://www.keychron.com/pages/firmware"
+caution = "問題なく動いているなら更新しないでほしい、キーボードが壊れることがあると、公式ページに書かれています。"
+
+[[makers]]
+name = "MADLIONS"
+url = "https://hub.fgg.com.cn/"
+
+[[makers]]
+name = "STORIA"
+url = "https://www.i-chain.co.jp/en/download/mercury65-driver"
+
+# ATKと同じ公式ページで案内されている
+[[makers]]
+name = "VXE"
+url = "https://www.atk.store/ja/blogs/news/firmware-update-guide"
+
+[[makers]]
+name = "Lemokey"
+url = "https://www.lemokey.com/pages/firmware-and-json-files-of-the-lemokey-qmk-keyboards"
