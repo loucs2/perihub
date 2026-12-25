@@ -2,7 +2,7 @@
 
 対象：実機で確かめていない機種（[対応機種の一覧](supported-devices.md)、LAMZU INCA 8K Receiver、STORIA Mercury 65）
 
-実機で確かめていない機種は「お試し」か「見るだけ」で入っている。確かめたのは、OP1 8k v2、PCMK 2 HE TKL、SCYROX V12M Ultraだけ（SCYROX V6はポーリングレートだけ、ロジクール PRO X Wirelessはそれとオンボードメモリーの切り替えだけ確かめたので「お試し」のまま。GameSirは補助プログラムを入れないので動かない）。
+実機で確かめていない機種は「実機では未確認」か「見るだけ」で入っている。確かめたのは、OP1 8k v2、PCMK 2 HE TKL、SCYROX V12M Ultraだけ（SCYROX V6はポーリングレートだけ、ロジクール PRO X Wirelessはそれとオンボードメモリーの切り替えだけ確かめたので「実機では未確認」のまま。GameSirは補助プログラムを入れないので動かない）。
 
 ## 作り方
 
@@ -33,7 +33,7 @@ cargo build --release --target-dir target/tester
 `cargo test` を実行して、全部通ることを確かめる。次のことも自動で確かめている。
 
 - 実機で確かめていない機種は、全部 `writable_releases` が空で、同意しないと書き込めない
-- お試しの全機種で、偽の機器に書いて、読み直して、元に戻せる
+- 実機で未確認の、書き込める全機種で、偽の機器に書いて、読み直して、元に戻せる
 - 送る命令が、決めたものだけ
 
 手で確かめること：
@@ -42,16 +42,17 @@ cargo build --release --target-dir target/tester
 
 ## ZIPの中身
 
-`perihub-test` フォルダーに次の4つを入れて、ZIPにする。
+`perihub-test` フォルダーに次の5つを入れて、ZIPにする。
 
 - `perihub.exe`：上で作ったもの
 - `readme.txt`：`docs/tester-readme.txt` と同じ内容（使い方、注意、回答用紙）
 - `devices.txt`：[対応機種の一覧](supported-devices.md) の機種名だけを並べたもの
+- `LICENSE.txt`：このアプリのライセンス（`LICENSE` と同じ内容）
 - `licenses.txt`：`docs/licenses.txt` と同じ内容。ほかの人が作った部品を配るときに必要
 
 文字化けしないように、`readme.txt` と `devices.txt` はBOM付きのUTF-8、改行はWindowsの形式にする。
 
-## 「お試し」から「確認済み」にする条件
+## 「実機では未確認」から「確認済み」にする条件
 
 次が全部そろったら、確認済みにする。
 
@@ -62,7 +63,7 @@ cargo build --release --target-dir target/tester
 ## Discordに投稿する
 
 1. `docs/releases` に、パッチノートを版の名前で作る（2000文字まで）
-2. `bash tools/post-discord.sh docs/releases/1.0.0.md target/tester/perihub-1.0.0.zip` で確かめる（まだ送らない）
+2. `bash tools/post-discord.sh docs/releases/1.0.1.md target/tester/perihub-1.0.1.zip` で確かめる（まだ送らない）
 3. 文章を見て問題がなければ、同じ命令に `--send` を付けて投稿する
 
 ウェブフックのURLは、`%USERPROFILE%\perihub-webhook.txt` に1行で保存しておく。知っている人なら誰でも投稿できるので、Gitに入れたり、ほかの人に見せたりしない。

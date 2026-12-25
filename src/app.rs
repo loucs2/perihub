@@ -39,6 +39,8 @@ type DeviceId = (u16, u16);
 /// バックアップの違いを、最初から見せる数。残りは、開くと見られる
 const SHOWN_DIFFERENCES: usize = 3;
 
+const OTHER_BODY: &str = "注意：同じ受信機につないだ、別の本体の設定です";
+
 /// 画面に出す、バックアップの説明。作り直しが要るかを、元にした設定で見分ける。
 struct BackupNotes {
     id: DeviceId,
@@ -501,7 +503,11 @@ impl App {
         self.latest.retain(|id, _| ids.contains(id));
         self.drafts.retain(|id, _| ids.contains(id));
         self.keys.retain(|id, _| ids.contains(id));
-        self.written.retain(|id, _| ids.contains(id));
+        // 失敗の説明と元に戻すボタンは、案内どおりに挿し直しても残す
+        self.written
+            .retain(|id, result| result.is_err() || ids.contains(id));
+        // 更新で機器のバージョンが変わっていることがあるので、選び直す
+        self.backups.clear();
         self.update_list();
     }
 
@@ -571,9 +577,6 @@ impl App {
                 }
                 let name = definition.map_or(device.display_name(), |d| &d.name);
                 let status = match definition {
-                    Some(d) if self.permission(id, d) == Permission::Trial => {
-                        "お試しで変更できます"
-                    }
                     Some(d) if can_write(device, d) => "設定を変更できます",
                     Some(d) if d.connection.is_some() => "設定を読み取れます",
                     Some(_) => "設定は未対応",
@@ -762,7 +765,13 @@ impl App {
         if let Some(notes) = self.backup_notes.as_ref().filter(fresh) {
             return Some(notes.lines.clone());
         }
-        let describe = |b: &Backup| edit::describe(definition, now, b.data());
+        let describe = |b: &Backup| {
+            let mut lines = edit::describe(definition, now, b.data());
+            if !lines.is_empty() && !backup::is_same_body(definition, now, b.data()) {
+                lines.insert(0, OTHER_BODY.to_owned());
+            }
+            lines
+        };
         let lines: Vec<_> = backups.iter().map(describe).collect();
         self.backup_notes = Some(BackupNotes {
             id,
@@ -928,7 +937,6 @@ impl App {
                 return;
             }
         };
-        let trial = self.permission(id, definition) == Permission::Trial;
         let first = self.is_first_try(id, definition);
         let restoring = self
             .restoring
@@ -970,11 +978,11 @@ impl App {
             )));
             if first {
                 ui.add_space(6.0);
-                ui.label(bold("この機種は、まだお試し中です", 14.0));
-                ui.label("公開資料をもとに作った機能で、実機での確認はまだ済んでいません。設定がおかしくなったり、機器が動かなくなったりする可能性があります。今の設定は先に保存するので、このアプリで変えた項目は「この設定に戻す」で戻せます（機器が動かなくなったときは戻せません）。");
-                ui.checkbox(&mut self.agreed, "読みました。試してみます");
-            } else if trial {
-                ui.label(theme.weak("お試しの機種です。変える前の設定は、自動で保存します。"));
+                ui.label(bold("実機ではまだ確認していない機種です", 14.0));
+                ui.label("公開資料をもとに作りました。設定がおかしくなったり、機器が動かなくなったりする可能性があるので、使うかどうかは自分で決めてください。今の設定は先に保存するので、このアプリで変えた項目は「この設定に戻す」で戻せます（機器が動かなくなったときは戻せません）。");
+                ui.checkbox(&mut self.agreed, "読みました。自分の判断で使います");
+            } else {
+                ui.label(theme.weak("変える前の設定は、自動で保存します。"));
             }
             if too_many {
                 ui.label(bold(format!("最初は、変更を{FIRST_CHANGES}件までにしてください。うまくいけば、次からはまとめて変えられます。"), 14.0));
@@ -1126,15 +1134,15 @@ impl App {
 
         let writable = can_write(device, definition);
         if first {
-            widgets::card(ui, theme, "お試しの機種です", |ui| {
-                ui.label(format!(
-                    "この{noun}は、実機での確認がまだ済んでいません。見るだけなら、設定は変わりません。変えるときは、出ている値が公式ツールと同じかを先に見てください。違っていたら、変えないでください。"
+            widgets::card(
+                ui,
+                theme,
+                "実機ではまだ確認していない機種です",
+                |ui| {
+                    ui.label(format!(
+                    "公開資料をもとに対応しました。見るだけなら、設定は変わりません。{noun}の設定を変えるときは、出ている値が公式ツールと同じかを先に見てください。違っていたら、変えないでください。"
                 ));
-            });
-            ui.add_space(8.0);
-        } else if self.permission(id, definition) == Permission::Trial {
-            ui.label(
-                theme.weak("お試しの機種です。このPCでは、書き込みに成功したことがあります。"),
+                },
             );
             ui.add_space(8.0);
         }
@@ -1323,7 +1331,7 @@ impl eframe::App for App {
             .cloned();
         let Some(device) = device else {
             CentralPanel::default().frame(panel(24, 18)).show(ui, |ui| {
-                self.header(ui, "周辺機器マネージャー");
+                self.header(ui, "perihub");
             });
             return;
         };
@@ -2624,7 +2632,7 @@ mod tests {
     }
 
     /// 公開資料だけで足した機種は、どのタブも表示でき、見ただけでは何も変わらないこと。
-    /// お試しで書き込めるか、見るだけかが、必ず画面に出ること
+    /// 実機で未確認か、見るだけかが、必ず画面に出ること
     #[test]
     fn documented_devices_are_marked() {
         let read_only = ["wooting", "steelseries", "keychron", "logitech-g600"];
@@ -2637,7 +2645,7 @@ mod tests {
                 let texts = screen.texts();
                 let locked = read_only.contains(&name);
                 assert_eq!(has(&texts, "今は見るだけです"), locked, "{name}");
-                assert_eq!(has(&texts, "お試しの機種です"), !locked, "{name}");
+                assert_eq!(has(&texts, UNCHECKED), !locked, "{name}");
                 assert!(!locked || !has(&texts, "これを使う"), "{name}");
                 for problem in ["読み取れません", "わかりません", "名前がわからない"]
                 {
@@ -2687,7 +2695,8 @@ mod tests {
         assert!(!has(&texts, "これを使う"));
     }
 
-    const AGREE: &str = "読みました。試してみます";
+    const AGREE: &str = "読みました。自分の判断で使います";
+    const UNCHECKED: &str = "実機ではまだ確認していない機種です";
 
     #[test]
     fn new_firmware_is_announced() {
@@ -2864,7 +2873,7 @@ mod tests {
         for id in [LAMZU, DONGLE] {
             let mut screen = with_sample(id, 0x0216);
             screen.app.backup_folder = Some(backup::tests::empty_folder("agreement"));
-            assert!(has(&screen.texts(), "お試しの機種です"));
+            assert!(has(&screen.texts(), UNCHECKED));
             screen.click("これを使う");
             screen.click("適用");
             assert!(has(&screen.texts(), AGREE));
@@ -2948,9 +2957,7 @@ mod tests {
 
         backup::mark_tested(&folder, &definition, 1, &sample);
         screen.app.tested.clear();
-        let texts = screen.texts();
-        assert!(!has(&texts, "お試しの機種です"));
-        assert!(texts.iter().any(|t| t.starts_with("お試しの機種です。")));
+        assert!(!has(&screen.texts(), UNCHECKED));
         screen.click("適用");
         let texts = screen.texts();
         assert!(!has(&texts, AGREE) && has(&texts, "この内容をマウスに書き込みますか？"));
@@ -3054,6 +3061,16 @@ mod tests {
         let failed = Err("返事がありませんでした".to_owned());
         screen.app.written.insert(LAMZU, failed);
         assert!(has(&screen.texts(), "書き込みは完了していません"));
+        // 案内どおりに挿し直しても、戻すボタンが残ること
+        let (devices, now) = (
+            screen.app.connected.clone(),
+            screen.app.settings[&LAMZU].clone(),
+        );
+        screen.app.set_devices(Vec::new());
+        screen.app.set_devices(devices);
+        screen.app.settings.insert(LAMZU, now);
+        screen.app.awake.insert(LAMZU);
+        screen.app.update_list();
         screen.click("書き込む前の設定に戻す");
         assert_eq!(screen.app.drafts.get(&LAMZU), Some(&old));
         let texts = screen.texts();
@@ -3068,7 +3085,7 @@ mod tests {
         for release in [0, 1, 0x0100, 0xFFFF] {
             let mut screen = with_sample(LAMZU, release);
             let texts = screen.texts();
-            assert!(has(&texts, "お試しの機種です"), "{texts:?}");
+            assert!(has(&texts, UNCHECKED), "{texts:?}");
             assert!(has(&texts, "使用中") && has(&texts, "これを使う"));
             assert!(!has(&texts, "DPI 5"));
             screen.click("パフォーマンス");
@@ -3077,7 +3094,7 @@ mod tests {
             assert!(has(&texts, "3950") && has(&texts, "プロファイル1"));
 
             let mut storia = with_sample(STORIA, release);
-            assert!(has(&storia.texts(), "お試しの機種です"));
+            assert!(has(&storia.texts(), UNCHECKED));
             storia.click("WASDを選ぶ");
             let texts = storia.texts();
             let part = |text: &str| texts.iter().any(|t| t.contains(text));

@@ -143,6 +143,11 @@ fn tested_line(definition: &Definition, release: u16, data: &[u8]) -> String {
     line.replace(char::is_control, "").trim_end().to_owned()
 }
 
+/// 同じ受信機につないだ別の本体ではなく、同じ本体の設定か
+pub fn is_same_body(definition: &Definition, a: &[u8], b: &[u8]) -> bool {
+    tested_line(definition, 0, a) == tested_line(definition, 0, b)
+}
+
 /// このPCで、書き込みに成功したことがある機器の一覧
 pub fn tested(folder: &Path, definition: &Definition) -> String {
     let path = device_folder(folder, definition).join(TESTED);
@@ -250,6 +255,8 @@ pub mod tests {
         mark_tested(&folder, receiver, 1, &mouse("C"));
         assert!(is_tested(receiver, 1, &mouse("A")) && is_tested(receiver, 1, &mouse("C")));
         assert!(!is_tested(receiver, 1, &mouse("B")));
+        assert!(is_same_body(receiver, &mouse("A"), &mouse("A")));
+        assert!(!is_same_body(receiver, &mouse("A"), &mouse("B")));
         fs::remove_dir_all(&folder).unwrap();
     }
 

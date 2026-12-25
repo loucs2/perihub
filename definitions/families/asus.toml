@@ -1,6 +1,6 @@
 # ASUS（ROGとTUF GAMING）のマウス
 #
-# 実機で確かめていないので、すべて「お試し」扱い。命令はプログラム側で決めている。
+# 実機で確かめていないので、すべて「実機では未確認」扱い。命令はプログラム側で決めている。
 # 参考にした公開資料（番号などの事実だけを使い、プログラムは写していない）：
 #   https://github.com/seerge/g-helper
 #   https://github.com/libratbag/libratbag

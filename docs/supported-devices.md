@@ -7,7 +7,7 @@
 | 種類 | 意味 |
 |---|---|
 | 確認済み | 実機で書き込みを確かめた。OP1 8k v2、PCMK 2 HE TKL、SCYROX V12M Ultra、GameSir Nova 2 Liteだけ |
-| お試し | 書き込めるが、実機での確認がまだ済んでいない。そのPCで一度書き込みに成功するまでは、注意に同意しないと書き込めず、変更も2件まで |
+| 実機では未確認 | 書き込めるが、実機での確認がまだ済んでいない。そのPCで一度書き込みに成功するまでは、注意に同意しないと書き込めず、変更も2件まで |
 | 見るだけ | 安全な書き方を確かめられないので、変更できない |
 
 書き込む前の設定は、PCに自動で保存する。設定がおかしくなったら「この設定に戻す」で戻せる。ただし、戻せるのはこのアプリで変えられる項目だけで、機器が動かなくなったときは戻せない。
@@ -24,13 +24,13 @@
 | ATK A9 Ultimate、R1（ケーブル） | 保存の手順がほかの機種と違う |
 | Endgame Gear XM2 8k v2 | OP1 8k v2と同じ並びだが、実機の版の番号がわからない |
 
-- 表の「お試しで変えられる設定」は、マウスかキーボードが対応しているものだけ画面に出る。DPIは26000まで
+- 表の「変えられる設定」は、マウスかキーボードが対応しているものだけ画面に出る。DPIは26000まで
 
 - 登録したUSBの番号：マウス 468個（XM2 8k v2を除く）、キーボード 496個。1つの機種が、ケーブルと受信機で別の番号を持つことが多い
 - Pulsar、ATKなどは、受信機が共用なので、つながっている本体の名前も表示する
 - 受信機の種類によっては読めないことがある（公開資料に番号がある受信機だけに対応）
 - ロジクールのPRO X Wireless（LIGHTSPEEDレシーバー）は、2026-12-23に実機で読み取れた。ポーリングレートの変更は、マウスに断られた（設定は変わっていない）。本体に保存した設定（オンボードメモリー）で動いていたため。0.9.3で切り替えられるようにし、実機でオン・オフの切り替えと、オフの間のレートの変更（1000→500→125→1000 Hz）を確かめた。DPIの変更は未確認。0.9.4から、オンのままDPIやレートを変えると、一緒にオフにする（これも実機で確かめた）。本体に保存した中身は、読み書きしない
-- ロジクールのG703は、2026-12-23に、友達のPCで動いたと報告があった。つなぎ方はケーブルで、エラーは出なかった。使ったアプリの版と、読み取りだけか変更もできたかは、まだ聞いていない。「お試し」のまま
+- ロジクールのG703は、2026-12-23に、友達のPCで動いたと報告があった。つなぎ方はケーブルで、エラーは出なかった。使ったアプリの版と、読み取りだけか変更もできたかは、まだ聞いていない。「実機では未確認」のまま
 - 表の「CL」はCrazyLight、「HE」「TMR」は磁気式の略
 
 ## ランキング上位のマウス（レビュー2件以上）
@@ -137,7 +137,7 @@
 
 ## 追加したマウスのすべて
 
-| メーカー | 機種 | 見られる設定 | お試しで変えられる設定 |
+| メーカー | 機種 | 見られる設定 | 変えられる設定 |
 |---|---|---|---|
 | Razer | Viper V4 Pro、Viper V3 Pro、Viper V3 Pro SE、Viper V3 HyperSpeed、Viper V2 Pro、Viper Mini SE、Viper、Viper Ultimate、Viper Mini、Viper 8KHz、DeathAdder V4 Pro、DeathAdder V4 Pro カーボン版、DeathAdder V3、DeathAdder V3 Pro、DeathAdder V3 Pro（新しい版）、DeathAdder V3 HyperSpeed、DeathAdder V2 Pro、DeathAdder V2 Mini、DeathAdder V2 X HyperSpeed、Cobra Pro、Cobra HyperSpeed、Cobra、Basilisk V3、Basilisk V3 Pro、Basilisk V3 35K、Basilisk V3 Pro 35K、Basilisk V3 Pro 35K Phantom Green、Basilisk V3 X HyperSpeed、Naga Pro、Naga V2 Pro、Naga V2 HyperSpeed、Naga V3 Pro、Orochi V2、HyperPolling Wireless Dongle、Pro Click、Pro Click Mini、Pro Click V2、Pro Click V2 Vertical、Orochi V2 2026、Basilisk Mobile、Naga X、DeathAdder V2 Lite、Atheris、Basilisk Essential、Lancehead、Lancehead TE、Lancehead Wireless、Basilisk X HyperSpeed、DeathAdder V2、DeathAdder Elite、Basilisk、Naga Hex V2、Mamba Wireless、Basilisk V2、Naga Left-Handed、DeathAdder Essential、DeathAdder Chroma、DeathAdder 3500、Naga Trinity、Naga Chroma、Abyssus Essential、Abyssus V2、Diamondback Chroma、Mamba、Mamba TE、Basilisk Ultimate、Mamba Elite | DPI、ポーリングレート（古い機種は、今のDPIだけ） | DPI、使用中の段階、ポーリングレート |
 | ロジクール | PRO X SUPERLIGHT、PRO X SUPERLIGHT 2、PRO X SUPERLIGHT 2 DEX、PRO X2 SUPERSTRIKE、PRO 2、PRO Wireless、PRO、PRO HERO、G203 PRODIGY、G203 LIGHTSYNC、G102、G502、G502 Proteus Spectrum、G502 HERO、G502 LIGHTSPEED、G502 X、G502 X LIGHTSPEED、G502 X PLUS、G402、G302、G303、G303 Shroud Edition、G403、G403 LIGHTSPEED、G403 HERO、G703、G703 HERO、G705、G900、G903、G903 HERO、MX518、LIGHTSPEEDレシーバー、PRO X3 SUPERSTRIKE、Logi Boltレシーバー | 今のDPI、ポーリングレート | 今のDPI、ポーリングレート（電源を切ったり抜き差しすると戻ることがある） |
@@ -166,7 +166,7 @@
 
 ## 追加したキーボードのすべて
 
-| メーカー | 機種 | 見られる設定 | お試しで変えられる設定 |
+| メーカー | 機種 | 見られる設定 | 変えられる設定 |
 |---|---|---|---|
 | Razer | Huntsman V2 Analog、Huntsman Mini Analog、Huntsman V3 Pro、Huntsman V3 Pro Mini、Huntsman V3 Pro 8KHz、Huntsman V3 HE Magnetic TKL、Huntsman V3 Pro TKL、Tartarus V2、Tartarus Pro、Huntsman V2、Huntsman V2 TKL、BlackWidow V4、BlackWidow V4 Pro、BlackWidow V4 75%、BlackWidow V4 TKL HyperSpeed、BlackWidow V4 Low Profile TKL HyperSpeed、BlackWidow Elite、Cynosa V2、Ornata V2、Ornata V3、Ornata V3 X、Ornata V3 TKL、BlackWidow V3 Mini、BlackWidow V4 Mini、BlackWidow V4 X、Joro、Reclusa X Mini 65%、BlackWidow Lite、Huntsman Elite、Huntsman TE、Huntsman Mini、BlackWidow (2019)、Huntsman、BlackWidow Essential、Cynosa Chroma、Cynosa Lite、BlackWidow V3、BlackWidow V3 TKL、BlackWidow V3 Pro、DeathStalker V2、Huntsman Mini JP、Cynosa Chroma Pro、Ornata Chroma、Ornata、DeathStalker V2 Pro、DeathStalker V2 Pro TKL | 明るさ（一部はポーリングレートも） | 明るさ（速いレートの機種はポーリングレートも） |
 | ロジクール | PRO X TKL RAPID、PRO X TKL、PRO X 60、G515 LIGHTSPEED TKL、G515 TKL、G515 RAPID TKL、G915、G915 X、G915 X LIGHTSPEED、G915 X LIGHTSPEED TKL、G713、G715、G316、G316 X、G517 | ポーリングレート、明るさ（ある機種だけ） | ポーリングレート、明るさ（電源を切ったり抜き差しすると戻ることがある） |

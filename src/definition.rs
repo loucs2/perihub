@@ -22,7 +22,7 @@ const FILES: &[&str] = &[
 ];
 
 /// 同じ通信のしかたの機種を、1つにまとめた定義ファイル。
-/// 実機で確かめていないので、書き込みはすべて「お試し」扱い。
+/// 実機で確かめていないので、書き込みはすべて「実機では未確認」扱い。
 const FAMILIES: &[&str] = &[
     include_str!("../definitions/families/razer-mouse.toml"),
     include_str!("../definitions/families/razer-keyboard.toml"),
@@ -329,7 +329,7 @@ pub struct Connection {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Permission {
     No,
-    /// 実機で確かめていないので、毎回注意を出す
+    /// 実機で確かめていないので、このPCで一度成功するまで注意を出す
     Trial,
     Checked,
 }

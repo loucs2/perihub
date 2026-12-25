@@ -1,8 +1,9 @@
 [package]
 name = "perihub"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
-description = "周辺機器一括管理ツール"
+description = "周辺機器の設定アプリ"
+license = "MIT"
 
 [dependencies]
 # 画面表示用。必要な機能だけを選んでビルドを軽くしている

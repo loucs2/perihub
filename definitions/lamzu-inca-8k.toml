@@ -2,7 +2,7 @@
 #
 # 命令と値の範囲は、公式ツールで使われているものと同じ。根拠は docs/lamzu-inca-8k.md。
 #   https://www.lamzu.net/
-# 実機で確かめていないので、書き込みは「お試し」扱い（trial）。確かめた版は writable_releases に書く。
+# 実機で確かめていないので、書き込みは「実機では未確認」扱い（trial）。確かめた版は writable_releases に書く。
 # offset は、src/lamzu.rs で決めた並びの番号。
 
 name = "INCA 8K"

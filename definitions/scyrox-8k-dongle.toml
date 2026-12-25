@@ -18,7 +18,7 @@ wireless = true
 protocol = "scyrox-dongle"
 usage_page = 0xFF02
 usage = 0x0002
-# V6の実機で確かめたのはポーリングレートだけなので、書き込みは「お試し」扱い（確認後に writable_releases に入れる番号：0x0216）
+# V6の実機で確かめたのはポーリングレートだけなので、書き込みは「実機では未確認」扱い（確認後に writable_releases に入れる番号：0x0216）
 trial = true
 
 [[tabs]]

@@ -63,14 +63,14 @@ fn main() -> eframe::Result {
     let demo = cfg!(debug_assertions) && std::env::args().any(|a| a == "--demo");
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_title(concat!("周辺機器マネージャー ", env!("CARGO_PKG_VERSION")))
+            .with_title(concat!("perihub ", env!("CARGO_PKG_VERSION")))
             .with_icon(icon::window())
             .with_inner_size([1160.0, 820.0])
             .with_min_inner_size([720.0, 480.0]),
         ..Default::default()
     };
     eframe::run_native(
-        "周辺機器マネージャー",
+        "perihub",
         options,
         Box::new(move |cc| Ok(Box::new(app::App::new(&cc.egui_ctx, demo)))),
     )
