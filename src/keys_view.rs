@@ -383,39 +383,45 @@ fn picture(ui: &mut Ui, theme: &Theme, keys: &[Key], data: &[u8], selected: &mut
         } else {
             (theme.background, theme.border)
         };
+        let rapid = usable && keyboard::get(data, Param::Mode, key.index) == RAPID;
         let painter = ui.painter_at(rect);
         painter.rect(rect, 5, fill, Stroke::new(1.0, stroke), StrokeKind::Inside);
         painter.text(
-            rect.center() - vec2(0.0, unit * 0.15),
+            rect.center() - vec2(0.0, unit * if rapid { 0.25 } else { 0.15 }),
             Align2::CENTER_CENTER,
             &key.name,
             bold_font((unit * 0.26).min(12.0)),
             if usable { theme.text } else { theme.weak },
         );
-        // 今の値。ラピッドトリガーは押すときの距離、それ以外は反応する深さ
-        let rapid = keyboard::get(data, Param::Mode, key.index) == RAPID;
-        let value = if !usable {
-            "特別".to_owned()
-        } else {
-            let param = if rapid { Param::Press } else { Param::Depth };
+        // 今の値。ラピッドトリガーは、始まる深さと押すときの距離の2つ
+        let value = |param| {
             let value = keyboard::get(data, param, key.index);
             format!("{}.{:02}", value / 100, value % 100)
         };
-        painter.text(
-            rect.center() + vec2(0.0, unit * 0.2),
-            Align2::CENTER_CENTER,
-            &value,
-            FontId::proportional((unit * 0.22).min(11.0)),
-            if usable && rapid {
-                theme.accent
-            } else {
-                theme.weak
-            },
-        );
-        let text = format!("{} {value}", key.name);
+        let values = if !usable {
+            vec![(0.2, "特別".to_owned(), theme.weak)]
+        } else if rapid {
+            vec![
+                (0.05, value(Param::Start), theme.weak),
+                (0.28, value(Param::Press), theme.accent),
+            ]
+        } else {
+            vec![(0.2, value(Param::Depth), theme.weak)]
+        };
+        let mut text = key.name.clone();
+        for (down, value, color) in values {
+            painter.text(
+                rect.center() + vec2(0.0, unit * down),
+                Align2::CENTER_CENTER,
+                &value,
+                FontId::proportional((unit * 0.22).min(11.0)),
+                color,
+            );
+            text = format!("{text} {value}");
+        }
         response.widget_info(move || WidgetInfo::selected(Role::CheckBox, usable, on, &text));
     }
     ui.label(theme.weak(
-        "キーの下の数字は、反応する深さ（mm）です。色つきの数字は、ラピッドトリガーの押すときの距離です。",
+        "灰色の数字は、反応する深さ（ラピッドトリガーでは、始まる深さ）です。色つきの数字は、ラピッドトリガーの押すときの距離です。単位はmmです。",
     ));
 }

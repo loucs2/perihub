@@ -109,7 +109,7 @@ fn write_to(
     for _ in 0..MAX_ATTEMPTS {
         let mut response = vec![0u8; REPORT_SIZE];
         response[0] = READ_SETTINGS[0];
-        port.receive(&mut response).map_err(unsure)?;
+        receive(port, &mut response).map_err(unsure)?;
         saved = response[..2] == [READ_SETTINGS[0], 1];
         if saved {
             break;
@@ -142,7 +142,7 @@ fn read_from(port: &impl Port, required_len: usize, wait: Duration) -> Result<Ve
 
         let mut response = vec![0u8; REPORT_SIZE];
         response[0] = READ_SETTINGS[0];
-        received = port.receive(&mut response)?.min(REPORT_SIZE);
+        received = receive(port, &mut response)?;
         response.truncate(received);
         if is_complete(&response, required_len) {
             return Ok(response);
@@ -151,6 +151,20 @@ fn read_from(port: &impl Port, required_len: usize, wait: Duration) -> Result<Ve
     Err(format!(
         "マウスから正しい返事がありませんでした（{MAX_ATTEMPTS}回試行、最後の返事は{received}バイト）"
     ))
+}
+
+/// 返事を受け取り、先頭の番号をそろえる。
+///
+/// 中身は正しいのに、先頭の番号だけが0で届くことがある（実機で確認）。
+/// 2バイト目が1（成功）のときだけ、いつもの番号として扱う。
+fn receive(port: &impl Port, response: &mut [u8]) -> Result<usize, String> {
+    let received = port.receive(response)?.min(response.len());
+    if received > 2 && response[..2] == [0, 1] {
+        response[0] = READ_SETTINGS[0];
+        // 先頭が0のとき、hidapiは長さを1つ多く答える
+        return Ok(received - 1);
+    }
+    Ok(received)
 }
 
 fn is_complete(response: &[u8], required_len: usize) -> bool {
@@ -286,6 +300,34 @@ mod tests {
         let mut data = data.to_vec();
         data.resize(1040, 0);
         data
+    }
+
+    /// 実機で見つかった、先頭の番号が0で、長さが1つ多い返事
+    fn without_id(data: &[u8]) -> Vec<u8> {
+        let mut data = data.to_vec();
+        data[0] = 0;
+        data.push(0);
+        data
+    }
+
+    #[test]
+    fn accepts_response_without_report_id() {
+        let old = full(&REAL_DATA);
+        let mut new = old.clone();
+        new[29] = 2;
+        let fake = Fake::new(vec![without_id(&old)]);
+        assert_eq!(read_from(&fake, 130, Duration::ZERO).unwrap(), old);
+        assert_only_read_command(&fake);
+
+        let ok = without_id(&[0xA1, 1, 0]);
+        let fake = Fake::new(vec![without_id(&old), ok, without_id(&new)]);
+        assert_eq!(try_write(&fake, &old, &new).unwrap(), new);
+
+        // 成功の印がない返事は使わない
+        let mut failed = without_id(&old);
+        failed[1] = 0;
+        let fake = Fake::new(vec![failed]);
+        assert!(read_from(&fake, 130, Duration::ZERO).is_err());
     }
 
     fn try_write(fake: &Fake, old: &[u8], new: &[u8]) -> Result<Vec<u8>, String> {

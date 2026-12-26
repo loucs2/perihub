@@ -63,7 +63,7 @@ cargo build --release --target-dir target/tester
 ## Discordに投稿する
 
 1. `docs/releases` に、パッチノートを版の名前で作る（2000文字まで）
-2. `bash tools/post-discord.sh docs/releases/1.0.1.md target/tester/perihub-1.0.1.zip` で確かめる（まだ送らない）
+2. `bash tools/post-discord.sh docs/releases/1.0.2.md target/tester/perihub-1.0.2.zip` で確かめる（まだ送らない）
 3. 文章を見て問題がなければ、同じ命令に `--send` を付けて投稿する
 
 ウェブフックのURLは、`%USERPROFILE%\perihub-webhook.txt` に1行で保存しておく。知っている人なら誰でも投稿できるので、Gitに入れたり、ほかの人に見せたりしない。
